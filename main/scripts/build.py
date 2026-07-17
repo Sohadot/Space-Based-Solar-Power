@@ -497,6 +497,22 @@ def _jsonld_script(obj: dict) -> str:
             + '</script>')
 
 
+def _render_dataset_access_strip() -> str:
+    """Compact dataset access bar shown directly under the hero on
+    /global-programs/ — the one-click researcher path, above the fold."""
+    return (
+        '<div class="dataset-access-strip">'
+        '<span class="dataset-access-label">Open dataset</span>'
+        f'<a href="/data/{DATASET_FILENAME}">JSON</a>'
+        f'<a href="/data/{DATASET_CSV_FILENAME}">CSV</a>'
+        f'<span class="dataset-access-meta">v{DATASET_VERSION} &middot; CC BY 4.0 &middot; 30 records</span>'
+        '<a href="#registry-index">Registry index</a>'
+        '<a href="#dataset-block">Version history</a>'
+        '<a href="/methodology/">Methodology</a>'
+        '</div>'
+    )
+
+
 def _render_program_registry_grid(seed_data: dict) -> str:
     """Structured registry index of all governed program profiles, plus the
     machine-readable dataset block. Rendered only on /global-programs/."""
@@ -536,7 +552,7 @@ def _render_program_registry_grid(seed_data: dict) -> str:
     parts.append(f'  <p class="registry-count">{len(programs)} governed program profiles.</p>')
     parts.append('</section>')
 
-    parts.append('<section class="page-section dataset-block">')
+    parts.append('<section class="page-section dataset-block" id="dataset-block">')
     parts.append('  <h2>Machine-Readable Dataset</h2>')
     parts.append('  <p>The registry above is published as a versioned open dataset for researchers, '
                  'journalists, and analysts. Records carry the same claim boundaries as the profiles.</p>')
@@ -647,7 +663,8 @@ def write_program_dataset(seed_data: dict):
     print(f"  [DATASET] /data/{DATASET_CSV_FILENAME} ({len(records)} records)")
 
 
-def generate_home_html(page: dict, content: dict, approved_paths: set, extra_html: str = "") -> str:
+def generate_home_html(page: dict, content: dict, approved_paths: set, extra_html: str = "",
+                       hero_addon_html: str = "") -> str:
     hero = content.get("hero", {})
     sections = content.get("sections", [])
     internal_links = content.get("internalLinks", [])
@@ -714,6 +731,7 @@ def generate_home_html(page: dict, content: dict, approved_paths: set, extra_htm
   <main class="page-container">
     <h1>{_escape_html(h1)}</h1>
     {hero_html}
+    {hero_addon_html}
     {telemetry_html}
     {atlas_html}
     {expansion_html}
@@ -1917,9 +1935,11 @@ def write_page(page: dict, content: dict | None,
         html = generate_tool_page_html(tool, page, seed_data.get("question_paths"), seed_data.get("program_paths")) if tool else generate_html(page, content, approved_paths)
     elif content and content.get("hero"):
         extra_html = ""
+        hero_addon_html = ""
         if page.get("id") == "global-programs" and seed_data:
             extra_html = _render_program_registry_grid(seed_data)
-        html = generate_home_html(page, content, approved_paths, extra_html)
+            hero_addon_html = _render_dataset_access_strip()
+        html = generate_home_html(page, content, approved_paths, extra_html, hero_addon_html)
     else:
         html = generate_html(page, content, approved_paths)
 

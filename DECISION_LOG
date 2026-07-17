@@ -1,3 +1,19 @@
+## [V1C-DL-009] - 2026-07-17: v1C-S3c — Dataset Visibility Hardening (Above-the-Fold Access Strip)
+
+**Status:** APPROVED — executed under delegated operator authority; prompted by owner skeptical-reader review.
+
+**Context:** Owner review of the live `/global-programs/` page did not surface the dataset links, license, or version history. Operator verification confirmed all elements were live in served HTML, with two causes for the miss: (1) `cache-control: max-age=600` can serve a pre-merge page for up to 10 minutes post-deployment; (2) structurally, the dataset block began at 93% of page depth, behind 20 narrative sections — technically present, practically invisible to a scanning reader.
+
+**Finding Accepted:** "present in the HTML" is not "visible to the skeptical reader." Reference credibility requires the verification path to be immediate, not merely existent.
+
+**Scope Implemented:** A compact dataset access strip rendered directly under the hero (5% page depth): JSON download, CSV download, version + CC BY 4.0 + record count, anchor links to the registry index and version history, and methodology link. Anchor `#dataset-block` added. No JavaScript; existing design tokens.
+
+**Verification:** quality gate 18/18 PASS; strip present at 5% page depth in built output; researcher path now above the fold.
+
+**Boundary:** Records a presentation change only; no data or claims were altered.
+
+---
+
 ## [V1C-DL-008] - 2026-07-17: v1C-S3b — Dataset Reusability Hardening: CSV Distribution + Visible Version History
 
 **Status:** APPROVED — executed under delegated operator authority (V1C-DL-001/004).
