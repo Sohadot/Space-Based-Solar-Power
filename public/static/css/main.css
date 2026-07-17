@@ -1754,3 +1754,154 @@ a:hover { color: var(--text); }
 .dataset-access-strip a { color: var(--accent); text-decoration: none; }
 .dataset-access-strip a:hover { text-decoration: underline; }
 .dataset-access-meta { color: var(--muted); font-size: 0.78rem; }
+
+/* ---- Status color system (v1C-S4) ---- */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.status-chip::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.st-baseline      { color: #d8dde8; }
+.st-research      { color: #4a90d9; }
+.st-demonstration { color: #4ac98a; }
+.st-concept       { color: #8090b0; }
+.st-study         { color: #b08ae0; }
+.st-pressure      { color: #e8a04a; }
+.st-framing       { color: #d9b34a; }
+.st-development   { color: #4ac9c9; }
+.st-advocacy      { color: #c98a4a; }
+.st-historical    { color: #7a8499; }
+.st-neutral       { color: #8090b0; }
+
+/* ---- Orbital Energy Chain (v1C-S4) ---- */
+.orbital-chain {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.orbital-chain-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.orbital-chain-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+.orbital-chain-list { list-style: none; margin-top: 1.25rem; }
+.orbital-chain-layer {
+  display: grid;
+  grid-template-columns: 5.5rem 1.25rem 1fr auto;
+  gap: 0 0.9rem;
+  align-items: center;
+  position: relative;
+  padding: 0.65rem 0;
+}
+.orbital-chain-altitude {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.orbital-chain-node {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+}
+.orbital-chain-layer:not(:last-child) .orbital-chain-node::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 2.6rem;
+  background: linear-gradient(var(--accent), var(--border));
+}
+.orbital-chain-body { display: flex; flex-direction: column; }
+.orbital-chain-name { font-weight: 600; font-size: 0.95rem; }
+.orbital-chain-desc { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 640px) {
+  .orbital-chain-layer { grid-template-columns: 1.25rem 1fr; grid-template-rows: auto auto; }
+  .orbital-chain-altitude, .orbital-chain-layer .status-chip { display: none; }
+}
+
+/* ---- Hub stats strip (v1C-S4) ---- */
+.hub-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+.hub-stat { color: var(--muted); }
+.hub-stat strong { color: var(--text); font-size: 1rem; font-variant-numeric: tabular-nums; }
+
+/* ---- Milestone timeline (v1C-S4) ---- */
+.milestone-timeline .timeline-list { list-style: none; margin-top: 1.25rem; }
+.timeline-item {
+  display: grid;
+  grid-template-columns: 3.5rem 1.25rem 1fr;
+  gap: 0 0.9rem;
+  padding: 0.7rem 0;
+  position: relative;
+}
+.timeline-year {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: right;
+  font-size: 0.9rem;
+}
+.timeline-node {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--boundary);
+  justify-self: center;
+  margin-top: 0.35rem;
+  position: relative;
+  z-index: 1;
+}
+.timeline-item:not(:last-child) .timeline-node::after {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 3.4rem;
+  background: var(--border);
+}
+.timeline-body { display: flex; flex-direction: column; }
+.timeline-title { font-weight: 600; color: var(--text); text-decoration: none; }
+a.timeline-title:hover { color: var(--accent); }
+.timeline-note { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+
+/* ---- Typography scale refinement (v1C-S4) ---- */
+.hero-title { font-size: 2.4rem; line-height: 1.15; }
+@media (max-width: 640px) { .hero-title { font-size: 1.7rem; } }
