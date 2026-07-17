@@ -1731,3 +1731,26 @@ a:hover { color: var(--text); }
 }
 .dataset-versions li:last-child { border-bottom: none; }
 .dataset-version-date { color: var(--muted); }
+
+/* ---- Dataset access strip (v1C-S3c) ---- */
+.dataset-access-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0.65rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.dataset-access-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--boundary);
+}
+.dataset-access-strip a { color: var(--accent); text-decoration: none; }
+.dataset-access-strip a:hover { text-decoration: underline; }
+.dataset-access-meta { color: var(--muted); font-size: 0.78rem; }
