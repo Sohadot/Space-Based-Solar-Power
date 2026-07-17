@@ -477,6 +477,24 @@ def _render_source_trust_block(approved_paths: set) -> str:
 DATASET_FILENAME = "global-program-tracker.v1.json"
 DATASET_VERSION = "1.0.0"
 
+ORG_JSONLD = {
+    "@type": "Organization",
+    "@id": f"{DOMAIN}/#organization",
+    "name": "Space-Based-Solar-Power.com",
+    "url": f"{DOMAIN}/",
+    "description": ("A governed multilingual reference layer for space-based solar power and "
+                    "orbital energy infrastructure, with source-disciplined claim boundaries."),
+}
+
+
+def _jsonld_script(obj: dict) -> str:
+    """Inert structured-data metadata (schema.org JSON-LD). Not executable UI
+    JavaScript — the interface remains JS-free per governance."""
+    payload = {"@context": "https://schema.org", **obj}
+    return ('<script type="application/ld+json">'
+            + json.dumps(payload, ensure_ascii=False)
+            + '</script>')
+
 
 def _render_program_registry_grid(seed_data: dict) -> str:
     """Structured registry index of all governed program profiles, plus the
@@ -527,6 +545,22 @@ def _render_program_registry_grid(seed_data: dict) -> str:
     parts.append('    <a href="/sources/">Sources</a>')
     parts.append('  </div>')
     parts.append('</section>')
+    parts.append(_jsonld_script({
+        "@type": "Dataset",
+        "name": "Global SBSP Program Tracker",
+        "version": DATASET_VERSION,
+        "url": f"{DOMAIN}/global-programs/",
+        "description": ("Governed registry of documented space-based solar power programs: "
+                        "institution, country or region, status, and activity type, with "
+                        "explicit claim boundaries per record."),
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": ORG_JSONLD,
+        "distribution": [{
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": f"{DOMAIN}/data/{DATASET_FILENAME}",
+        }],
+    }))
     return "\n".join(parts)
 
 
@@ -600,6 +634,17 @@ def generate_home_html(page: dict, content: dict, approved_paths: set, extra_htm
     trust_html = _render_source_trust_block(approved_paths)
     sections_html = render_content_sections_html(sections, approved_paths)
 
+    jsonld_html = ""
+    if page.get("path", "/") == "/":
+        jsonld_html = _jsonld_script({
+            "@type": "WebSite",
+            "@id": f"{DOMAIN}/#website",
+            "name": "Space-Based Solar Power",
+            "url": f"{DOMAIN}/",
+            "description": page.get("description", ""),
+            "publisher": ORG_JSONLD,
+        })
+
     title = _escape_html(page.get("title", ""))
     description = _escape_html(page.get("description", ""))
     canonical = f"{DOMAIN}{page.get('path', '/')}"
@@ -633,6 +678,7 @@ def generate_home_html(page: dict, content: dict, approved_paths: set, extra_htm
     {trust_html}
     {sections_html}
     {extra_html}
+    {jsonld_html}
   </main>
 </body>
 </html>"""
@@ -669,6 +715,20 @@ def generate_glossary_term_html(term: dict, page: dict) -> str:
     parts.append('    <a class="link-chip" href="/sources/">Sources</a>')
     parts.append('  </div>')
     parts.append('</div>')
+    term_name = term.get("term", "")
+    term_def = term.get("shortDefinition", "") or term.get("definition", "")
+    if term_name and term_def:
+        parts.append(_jsonld_script({
+            "@type": "DefinedTerm",
+            "name": term_name,
+            "description": term_def,
+            "url": f"{DOMAIN}{page.get('path', '')}",
+            "inDefinedTermSet": {
+                "@type": "DefinedTermSet",
+                "name": "Space-Based Solar Power Reference Glossary",
+                "url": f"{DOMAIN}/glossary/",
+            },
+        }))
     body = "\n".join(parts)
     return _page_shell(page, h1, body)
 
@@ -701,6 +761,17 @@ def generate_question_html(question: dict, page: dict) -> str:
     parts.append('    <a class="link-chip" href="/sources/">Sources</a>')
     parts.append('  </div>')
     parts.append('</div>')
+    q_text = question.get("question", "")
+    a_text = question.get("answer", "")
+    if q_text and a_text:
+        parts.append(_jsonld_script({
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": q_text,
+                "acceptedAnswer": {"@type": "Answer", "text": a_text},
+            }],
+        }))
     body = "\n".join(parts)
     return _page_shell(page, h1, body)
 
