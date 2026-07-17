@@ -1,3 +1,23 @@
+## [V1C-DL-007] - 2026-07-17: v1C-S3 — Structured Data Layer (schema.org JSON-LD)
+
+**Status:** APPROVED — executed under delegated operator authority (V1C-DL-001/004).
+
+**Context:** With indexation healthy (V1C-DL-002) and the tracker realized (V1C-DL-006), the strongest remaining on-page SEO lever is machine-readable semantics: eligibility for rich results and cleaner entity extraction by search and AI retrieval systems.
+
+**Scope Implemented:**
+- **FAQPage** JSON-LD on all 56 question pages (question + governed answer text).
+- **DefinedTerm / DefinedTermSet** JSON-LD on all 53 glossary term pages, anchored to the glossary hub.
+- **WebSite + Organization** JSON-LD on the home page.
+- **Dataset** JSON-LD on `/global-programs/` describing the Global Program Tracker (version, CC BY 4.0 license, DataDownload distribution to the canonical JSON URL).
+
+**Governance Note — JavaScript Boundary:** JSON-LD is inert metadata inside `<script type="application/ld+json">`; it executes nothing and renders nothing. The prohibition on JavaScript-dependent UI and WebGL remains fully in force; the interface stays functional with scripting disabled.
+
+**Verification:** 111 JSON-LD blocks emitted; every block re-parsed as valid JSON (0 invalid); quality gate 18/18 PASS; 195 pages / 195 sitemap URLs unchanged.
+
+**Boundary:** Structured data declares page semantics; it does not guarantee rich-result display, ranking movement, or AI citation. Outcomes await external measurement.
+
+---
+
 ## [V1C-DL-006] - 2026-07-17: v1C-S2 — Global Program Tracker Realized: Registry Index + Open Dataset v1.0.0
 
 **Status:** APPROVED — executed under delegated operator authority (V1C-DL-001/004).
