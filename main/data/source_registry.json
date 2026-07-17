@@ -1,288 +1,582 @@
 [
-  {
-    "id": "nasa-1979-reference-system",
-    "slug": "nasa-1979-reference-system",
-    "label": "NASA 1979 Reference System Study",
-    "source_class": "institutional-space-agency",
-    "authority_role": "foundational technical baseline",
-    "claim_scope": "Establishes the original system architecture for satellite solar power, including microwave power transmission frequency, orbital parameters, ground receiver (rectenna) design, and initial mass and cost estimates. Defines the baseline reference configuration that subsequent studies have built on or revised.",
-    "verification_posture": "Peer-reviewed institutional publication from a national space agency. Content is historically authoritative but dated — all specifications reflect 1979 technology assumptions and must be framed as historical baseline, not current feasibility confirmation.",
-    "related_page_types": ["program_profile", "foundational_reference", "technical_reference"],
-    "boundary_notes": "Does not validate current technical feasibility. Predates modern phased-array transmitters, thin-film solar cells, significant launch cost reductions, and in-space assembly robotics. Must be cited as historical reference with explicit qualification that assumptions have changed materially since 1979."
-  },
-  {
-    "id": "esa-solaris-assessment-2022",
-    "slug": "esa-solaris-assessment-2022",
-    "label": "ESA SOLARIS Concurrent Design Facility Assessment 2022",
-    "source_class": "institutional-space-agency",
-    "authority_role": "active institutional feasibility study",
-    "claim_scope": "Documents ESA's internal assessment of SBSP feasibility under the SOLARIS initiative, covering system architecture options, wireless power transmission approaches, required technology development, cost estimates, and recommended further study phases.",
-    "verification_posture": "Internal feasibility study from a major space agency. Represents institutional interest and structured technical assessment, not a funded development programme or confirmed deployment plan.",
-    "related_page_types": ["program_profile", "technical_reference", "strategic_reference"],
-    "boundary_notes": "SOLARIS is a feasibility study phase, not an approved programme. Does not confirm commercial deployment, operational system, or funded mission. Timelines cited are study assumptions, not funded milestones."
-  },
-  {
-    "id": "jaxa-ssps-conceptual-study",
-    "slug": "jaxa-ssps-conceptual-study",
-    "label": "JAXA Space Solar Power Systems Conceptual Study",
-    "source_class": "institutional-space-agency",
-    "authority_role": "long-term institutional research reference",
-    "claim_scope": "Documents JAXA's SSPS conceptual studies including system design, WPT experiments, structural concepts, and roadmap targets for SPS2030+ and SPS2050 technology development phases.",
-    "verification_posture": "Published institutional research from JAXA. Individual experiments (ground WPT demonstrations) are verified. Long-term roadmap targets are planning assumptions subject to funding and technology development.",
-    "related_page_types": ["program_profile", "technical_reference"],
-    "boundary_notes": "Roadmap dates are planning targets, not funded commitments. Ground-based WPT demonstrations validate component technology, not full system deployment."
-  },
-  {
-    "id": "isro-sbsp-feasibility-study",
-    "slug": "isro-sbsp-feasibility-study",
-    "label": "ISRO Space-Based Solar Power Feasibility Study",
-    "source_class": "institutional-space-agency",
-    "authority_role": "national agency feasibility assessment",
-    "claim_scope": "Documents ISRO's internal assessment of SBSP feasibility and India's potential role in SBSP development, including launch infrastructure considerations and technology development requirements.",
-    "verification_posture": "Institutional study from a national space agency. Represents exploratory assessment phase — not a confirmed programme.",
-    "related_page_types": ["program_profile", "strategic_reference"],
-    "boundary_notes": "Study phase only. Does not represent a funded SBSP programme or confirmed deployment trajectory for India."
-  },
-  {
-    "id": "frazer-nash-sbsp-2020",
-    "slug": "frazer-nash-sbsp-2020",
-    "label": "Frazer-Nash Consultancy SBSP Feasibility Study (UK BEIS, 2020)",
-    "source_class": "government-policy",
-    "authority_role": "government-commissioned feasibility study",
-    "claim_scope": "UK government-commissioned independent feasibility study covering system options, costs, technical readiness, manufacturing scale requirements, and policy recommendations for a UK SBSP programme. Primary source for UK strategic positioning and cost modelling.",
-    "verification_posture": "Independently authored and government-commissioned. Represents structured engineering analysis, not a policy commitment or approved programme.",
-    "related_page_types": ["program_profile", "country_profile", "strategic_reference"],
-    "boundary_notes": "Cost estimates are modelling outputs with stated assumptions, not procurement figures. Commissioning does not represent a UK government SBSP deployment decision."
-  },
-  {
-    "id": "us-dod-sbsp-study-2023",
-    "slug": "us-dod-sbsp-study-2023",
-    "label": "US Department of Defense SBSP Energy Logistics Study",
-    "source_class": "government-policy",
-    "authority_role": "defence energy strategy reference",
-    "claim_scope": "Documents US DoD and AFRL interest in SBSP as a forward-deployed energy logistics solution, covering military energy resilience applications, SSPIDR demonstration programme context, and strategic rationale for defence-driven SBSP investment.",
-    "verification_posture": "Defence agency policy and research documentation. SSPIDR demonstration components are verified. Broader deployment intent represents strategic interest, not confirmed acquisition.",
-    "related_page_types": ["program_profile", "strategic_reference"],
-    "boundary_notes": "Strategic interest in energy logistics does not confirm near-term SBSP deployment. Demonstration programme (SSPIDR) is technology validation, not system deployment."
-  },
-  {
-    "id": "eu-space-energy-initiative",
-    "slug": "eu-space-energy-initiative",
-    "label": "European Union Space-Based Solar Power Initiative Documentation",
-    "source_class": "government-policy",
-    "authority_role": "multi-nation policy coordination reference",
-    "claim_scope": "Documents EU-level interest and coordination on SBSP across member states, including the SPS ESCAPE concept, EU space industrial strategy, and policy alignment with energy security and net-zero objectives.",
-    "verification_posture": "EU institutional documentation. Represents policy coordination and research alignment, not a confirmed EU SBSP development programme.",
-    "related_page_types": ["program_profile", "strategic_reference", "country_profile"],
-    "boundary_notes": "EU coordination does not constitute an approved programme. Policy alignment with energy goals is intent, not funded project."
-  },
-  {
-    "id": "caltech-sspp-research-papers",
-    "slug": "caltech-sspp-research-papers",
-    "label": "Caltech Space Solar Power Project Research Publications (Hajimiri et al.)",
-    "source_class": "academic-research",
-    "authority_role": "peer-reviewed demonstration research",
-    "claim_scope": "Peer-reviewed publications documenting Caltech SSPP system design, MAPLE experiment design and in-space results (2023), integrated photovoltaic-transmitter tile development, and ultralight flexible structural concepts.",
-    "verification_posture": "Peer-reviewed academic publications with in-space experimental confirmation of key WPT and PV tile functions via MAPLE experiment (2023). Results are verified within stated experiment scope.",
-    "related_page_types": ["program_profile", "technical_reference"],
-    "boundary_notes": "MAPLE demonstrated targeted wireless power transfer in space at small scale. This confirms component-level TRL progression, not full system feasibility or commercial viability at utility scale."
-  },
-  {
-    "id": "mit-sbsp-research",
-    "slug": "mit-sbsp-research",
-    "label": "MIT Space-Based Solar Power Research",
-    "source_class": "academic-research",
-    "authority_role": "academic systems analysis reference",
-    "claim_scope": "MIT research covering SBSP system-level analysis, techno-economic modelling, rectenna array design, and launch cost sensitivity studies. Contributes to published academic consensus on SBSP feasibility conditions.",
-    "verification_posture": "Academic research from peer-reviewed institutions. Represents analytical assessments, not experimental confirmation of full-system performance.",
-    "related_page_types": ["program_profile", "technical_reference"],
-    "boundary_notes": "Systems analysis and modelling — conclusions are conditional on technology and cost assumptions. Does not confirm commercial deployment viability."
-  },
-  {
-    "id": "cambridge-sbsp-engineering",
-    "slug": "cambridge-sbsp-engineering",
-    "label": "University of Cambridge SBSP Engineering Research",
-    "source_class": "academic-research",
-    "authority_role": "structural and systems engineering reference",
-    "claim_scope": "Cambridge research addressing large-structure dynamics, orbital assembly, attitude control, and thermal management for SBSP systems. Published in peer-reviewed engineering journals.",
-    "verification_posture": "Peer-reviewed academic engineering research. Analytical results are verified within stated modelling assumptions.",
-    "related_page_types": ["program_profile", "technical_reference"],
-    "boundary_notes": "Engineering analyses are conditional on design assumptions. Does not validate full system performance in operational conditions."
-  },
-  {
-    "id": "gatech-sbsp-research",
-    "slug": "gatech-sbsp-research",
-    "label": "Georgia Tech Space-Based Solar Power Research",
-    "source_class": "academic-research",
-    "authority_role": "power systems and architecture research reference",
-    "claim_scope": "Georgia Tech research on SBSP power system architecture, microwave power beaming efficiency, rectenna design, and system-level cost optimisation.",
-    "verification_posture": "Peer-reviewed academic research. Results are analytical and experimental within laboratory scope.",
-    "related_page_types": ["program_profile", "technical_reference"],
-    "boundary_notes": "Laboratory-scale results. Does not confirm system-level performance or commercial deployment feasibility."
-  },
-  {
-    "id": "kyushu-university-sbsp",
-    "slug": "kyushu-university-sbsp",
-    "label": "Kyushu University Space Solar Power Research",
-    "source_class": "academic-research",
-    "authority_role": "academic WPT and photovoltaics research reference",
-    "claim_scope": "Kyushu University research contributions to SBSP subsystem development including high-efficiency photovoltaics for space, WPT efficiency improvements, and collaborative work with JAXA.",
-    "verification_posture": "Peer-reviewed academic research, often in collaboration with JAXA. Results verified within stated experimental parameters.",
-    "related_page_types": ["program_profile", "technical_reference"],
-    "boundary_notes": "Subsystem research. Does not confirm full-system SBSP deployment feasibility."
-  },
-  {
-    "id": "tsinghua-sbsp-research",
-    "slug": "tsinghua-sbsp-research",
-    "label": "Tsinghua University Space-Based Solar Power Research",
-    "source_class": "academic-research",
-    "authority_role": "Chinese academic SBSP systems reference",
-    "claim_scope": "Tsinghua University research on SBSP system design, large-structure orbital deployment, and WPT, aligned with China's national SBSP programme strategy.",
-    "verification_posture": "Peer-reviewed academic publications. Contributes to national research base for China's SBSP programme.",
-    "related_page_types": ["program_profile", "technical_reference"],
-    "boundary_notes": "Academic research supporting national programme goals. Does not confirm deployment commitments or operational system timelines."
-  },
-  {
-    "id": "ieee-wpt-standards",
-    "slug": "ieee-wpt-standards",
-    "label": "IEEE Wireless Power Transfer Standards and Technical References",
-    "source_class": "technical-standard",
-    "authority_role": "engineering standards body reference",
-    "claim_scope": "IEEE technical standards, working group reports, and published reviews covering WPT efficiency benchmarks, frequency allocations, safety exposure limits, and system performance characterisation methods applicable to SBSP microwave transmission.",
-    "verification_posture": "Standards body publications with established engineering consensus. Safety limits and efficiency benchmarks are authoritative within stated scope and conditions.",
-    "related_page_types": ["technical_reference", "constraint_page"],
-    "boundary_notes": "Standards apply to defined conditions. Space-to-ground WPT at SBSP scale introduces scenarios not fully covered by existing standards — regulatory development is ongoing."
-  },
-  {
-    "id": "itu-radio-spectrum-regulations",
-    "slug": "itu-radio-spectrum-regulations",
-    "label": "ITU Radio Spectrum Regulations and WRC Documentation",
-    "source_class": "technical-standard",
-    "authority_role": "international regulatory authority",
-    "claim_scope": "ITU Radio Regulations, World Radiocommunication Conference (WRC) documentation, and ITU-R study group outputs relevant to frequency allocation for SBSP microwave power transmission.",
-    "verification_posture": "International treaty-based regulatory authority. ITU regulations are binding for member states. WRC deliberations are ongoing for SBSP-specific spectrum allocation.",
-    "related_page_types": ["technical_reference", "constraint_page", "program_profile"],
-    "boundary_notes": "Dedicated SBSP spectrum allocation has not been formally agreed at ITU level as of 2024–2025. Current regulatory framework represents a constraint requiring resolution before operational SBSP deployment."
-  },
-  {
-    "id": "airbus-sbsp-concepts",
-    "slug": "airbus-sbsp-concepts",
-    "label": "Airbus Space-Based Solar Power Concept Studies",
-    "source_class": "industry-consortium",
-    "authority_role": "industry concept and capability reference",
-    "claim_scope": "Airbus internal and published concept studies on SBSP system architecture, manufacturing approaches, and potential industrial roles for a European SBSP programme, including collaboration with ESA SOLARIS.",
-    "verification_posture": "Industry publication. Represents company capability assessment and strategic positioning, not confirmed product development or funded programme.",
-    "related_page_types": ["program_profile"],
-    "boundary_notes": "Industry concept work. Does not represent a funded development contract or confirmed deployment commitment. Cost and schedule claims are company planning assumptions."
-  },
-  {
-    "id": "thales-alenia-sbsp-research",
-    "slug": "thales-alenia-sbsp-research",
-    "label": "Thales Alenia Space SBSP Research and Concept Work",
-    "source_class": "industry-consortium",
-    "authority_role": "space systems industry reference",
-    "claim_scope": "Thales Alenia Space contributions to SBSP system architecture, reflector/concentrator concepts, and participation in ESA and European industry SBSP activities.",
-    "verification_posture": "Industry and ESA-collaboration publication. Represents engineering concept work and industry engagement.",
-    "related_page_types": ["program_profile"],
-    "boundary_notes": "Concept and study phase contributions. Not a funded product or programme commitment."
-  },
-  {
-    "id": "northrop-grumman-sspidr",
-    "slug": "northrop-grumman-sspidr",
-    "label": "Northrop Grumman SSPIDR Programme Documentation",
-    "source_class": "industry-consortium",
-    "authority_role": "defence industry demonstration reference",
-    "claim_scope": "Documents the Space Solar Power Incremental Demonstrations and Research (SSPIDR) programme, including the ARACHNE flight experiment design, phased array transmitter development, and in-space WPT demonstration objectives.",
-    "verification_posture": "Defence contractor programme documentation, supported by AFRL funding. SSPIDR is a funded demonstration programme — not a deployment programme.",
-    "related_page_types": ["program_profile", "technical_reference"],
-    "boundary_notes": "Demonstration programme context. SSPIDR validates component and subsystem technologies, not full SBSP system deployment."
-  },
-  {
-    "id": "mitsubishi-electric-wpt-research",
-    "slug": "mitsubishi-electric-wpt-research",
-    "label": "Mitsubishi Electric Wireless Power Transmission Research",
-    "source_class": "industry-consortium",
-    "authority_role": "industry WPT component research reference",
-    "claim_scope": "Mitsubishi Electric published research and demonstrations on high-efficiency microwave WPT, phased array transmitters, and ground rectenna systems, in support of JAXA SSPS programme.",
-    "verification_posture": "Industry research with published results. Ground-based demonstrations are verified. Space-deployment applications remain at development stage.",
-    "related_page_types": ["program_profile", "technical_reference"],
-    "boundary_notes": "Component and subsystem demonstrations. Does not represent operational space-to-ground WPT at deployment scale."
-  },
-  {
-    "id": "ihi-sbsp-research",
-    "slug": "ihi-sbsp-research",
-    "label": "IHI Corporation Space-Based Solar Power Research",
-    "source_class": "industry-consortium",
-    "authority_role": "Japanese industrial SBSP reference",
-    "claim_scope": "IHI Corporation research on SBSP structural systems, large-space-structure assembly, and solar array deployment, contributing to Japan's national SBSP industrial development base.",
-    "verification_posture": "Industry research aligned with JAXA programme activities.",
-    "related_page_types": ["program_profile"],
-    "boundary_notes": "Industrial research and development phase. Does not represent a funded deployment contract."
-  },
-  {
-    "id": "peter-glaser-1968",
-    "slug": "peter-glaser-1968",
-    "label": "Peter Glaser 1968 Science Paper — Space Solar Power Original Concept",
-    "source_class": "historical-primary",
-    "authority_role": "foundational concept origin reference",
-    "claim_scope": "The original published concept for space-based solar power by Peter Glaser (Science, 1968), proposing a satellite solar power station with microwave transmission to a ground receiving antenna. Establishes the conceptual foundation for all subsequent SBSP studies.",
-    "verification_posture": "Peer-reviewed publication in Science journal. Historically authoritative as the origin document of SBSP as a structured concept.",
-    "related_page_types": ["program_profile", "foundational_reference"],
-    "boundary_notes": "1968 concept paper. Technology assumptions, cost estimates, and system specifications are entirely historical. Must be cited as the origin concept, not as current engineering guidance."
-  },
-  {
-    "id": "nasa-doe-1980-cdef",
-    "slug": "nasa-doe-1980-cdef",
-    "label": "NASA / DoE 1980 Concept Development and Evaluation Programme",
-    "source_class": "historical-primary",
-    "authority_role": "historical programme baseline reference",
-    "claim_scope": "The NASA/Department of Energy joint Concept Development and Evaluation Program (CDEP) that produced detailed engineering studies of SBSP from 1976–1980, including the Reference System and numerous alternative concept assessments.",
-    "verification_posture": "Government-funded programme documentation. Comprehensive engineering analysis for its era, widely cited in subsequent SBSP literature.",
-    "related_page_types": ["foundational_reference", "technical_reference"],
-    "boundary_notes": "Late 1970s programme. Technology assumptions pre-date modern launch vehicles, phased arrays, thin-film photovoltaics, and robotic assembly systems. Use as historical baseline only."
-  },
-  {
-    "id": "nasa-fresh-look-1995",
-    "slug": "nasa-fresh-look-1995",
-    "label": "NASA Fresh Look Study 1995–1997 (Mankins)",
-    "source_class": "historical-primary",
-    "authority_role": "mid-period reassessment reference",
-    "claim_scope": "NASA's internal re-evaluation of SBSP feasibility in 1995–1997, led by John Mankins, assessing whether advances since the 1979 study changed the feasibility picture. Introduced the SPS Alpha concept and proposed an updated development pathway.",
-    "verification_posture": "NASA internal study with published results. Represents institutional reassessment at a specific technology moment (1995), not a funded development programme.",
-    "related_page_types": ["foundational_reference"],
-    "boundary_notes": "1995 reassessment. Technology assumptions have continued to evolve significantly since 1997. Must be framed as a historical reassessment, not current engineering guidance."
-  },
-  {
-    "id": "sbspcom-methodology",
-    "slug": "sbspcom-methodology",
-    "label": "Space-Based-Solar-Power.com Editorial Methodology",
-    "source_class": "methodology-internal",
-    "authority_role": "site editorial governance",
-    "claim_scope": "Defines the source tier system, claim classification rules, evidence thresholds, editorial posture, and content governance for Space-Based-Solar-Power.com. Governs how all site content is written, sourced, and bounded.",
-    "verification_posture": "Internal governance document — describes site methodology, not external evidence. Not citable as external authority.",
-    "related_page_types": ["methodology_page", "trust_page"],
-    "boundary_notes": "Internal governance only. Must not be used to establish external claims. All externally facing claims must be supported by institutional, academic, or standards sources."
-  },
-  {
-    "id": "sbspcom-claim-classification",
-    "slug": "sbspcom-claim-classification",
-    "label": "Space-Based-Solar-Power.com Claim Classification Framework",
-    "source_class": "methodology-internal",
-    "authority_role": "claim governance framework",
-    "claim_scope": "Defines the seven claim categories used across the site: source-verified fact, institutional summary, technical explanation, strategic interpretation, company claim, unresolved scenario, and speculative future pathway. Governs how claims are labeled and bounded on every page.",
-    "verification_posture": "Internal framework document. Describes editorial practice, not external evidence.",
-    "related_page_types": ["methodology_page", "trust_page", "credibility_hub"],
-    "boundary_notes": "Internal classification framework. Claim categories are editorial governance tools, not scientific classifications. External claims require external sourcing regardless of category assignment."
-  },
-  {
-    "id": "sbspcom-source-tier-policy",
-    "slug": "sbspcom-source-tier-policy",
-    "label": "Space-Based-Solar-Power.com Source Tier Policy",
-    "source_class": "methodology-internal",
-    "authority_role": "source authority governance",
-    "claim_scope": "Defines the three-tier source hierarchy: Tier 1 (institutional and sovereign), Tier 2 (academic and technical), Tier 3 (enterprise and program disclosures). Governs which source types can support which claim types and how conflicting sources are handled.",
-    "verification_posture": "Internal governance policy.",
-    "related_page_types": ["methodology_page", "trust_page"],
-    "boundary_notes": "Internal source classification policy. Does not substitute for actual source verification. All claims must be traceable to appropriate tier sources."
-  }
+ {
+  "id": "nasa-1979-reference-system",
+  "slug": "nasa-1979-reference-system",
+  "label": "NASA 1979 Reference System Study",
+  "source_class": "institutional-space-agency",
+  "authority_role": "foundational technical baseline",
+  "claim_scope": "Establishes the original system architecture for satellite solar power, including microwave power transmission frequency, orbital parameters, ground receiver (rectenna) design, and initial mass and cost estimates. Defines the baseline reference configuration that subsequent studies have built on or revised.",
+  "verification_posture": "Peer-reviewed institutional publication from a national space agency. Content is historically authoritative but dated — all specifications reflect 1979 technology assumptions and must be framed as historical baseline, not current feasibility confirmation.",
+  "related_page_types": [
+   "program_profile",
+   "foundational_reference",
+   "technical_reference"
+  ],
+  "boundary_notes": "Does not validate current technical feasibility. Predates modern phased-array transmitters, thin-film solar cells, significant launch cost reductions, and in-space assembly robotics. Must be cited as historical reference with explicit qualification that assumptions have changed materially since 1979."
+ },
+ {
+  "id": "esa-solaris-assessment-2022",
+  "slug": "esa-solaris-assessment-2022",
+  "label": "ESA SOLARIS Concurrent Design Facility Assessment 2022",
+  "source_class": "institutional-space-agency",
+  "authority_role": "active institutional feasibility study",
+  "claim_scope": "Documents ESA's internal assessment of SBSP feasibility under the SOLARIS initiative, covering system architecture options, wireless power transmission approaches, required technology development, cost estimates, and recommended further study phases.",
+  "verification_posture": "Internal feasibility study from a major space agency. Represents institutional interest and structured technical assessment, not a funded development programme or confirmed deployment plan.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference",
+   "strategic_reference"
+  ],
+  "boundary_notes": "SOLARIS is a feasibility study phase, not an approved programme. Does not confirm commercial deployment, operational system, or funded mission. Timelines cited are study assumptions, not funded milestones."
+ },
+ {
+  "id": "jaxa-ssps-conceptual-study",
+  "slug": "jaxa-ssps-conceptual-study",
+  "label": "JAXA Space Solar Power Systems Conceptual Study",
+  "source_class": "institutional-space-agency",
+  "authority_role": "long-term institutional research reference",
+  "claim_scope": "Documents JAXA's SSPS conceptual studies including system design, WPT experiments, structural concepts, and roadmap targets for SPS2030+ and SPS2050 technology development phases.",
+  "verification_posture": "Published institutional research from JAXA. Individual experiments (ground WPT demonstrations) are verified. Long-term roadmap targets are planning assumptions subject to funding and technology development.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "Roadmap dates are planning targets, not funded commitments. Ground-based WPT demonstrations validate component technology, not full system deployment."
+ },
+ {
+  "id": "isro-sbsp-feasibility-study",
+  "slug": "isro-sbsp-feasibility-study",
+  "label": "ISRO Space-Based Solar Power Feasibility Study",
+  "source_class": "institutional-space-agency",
+  "authority_role": "national agency feasibility assessment",
+  "claim_scope": "Documents ISRO's internal assessment of SBSP feasibility and India's potential role in SBSP development, including launch infrastructure considerations and technology development requirements.",
+  "verification_posture": "Institutional study from a national space agency. Represents exploratory assessment phase — not a confirmed programme.",
+  "related_page_types": [
+   "program_profile",
+   "strategic_reference"
+  ],
+  "boundary_notes": "Study phase only. Does not represent a funded SBSP programme or confirmed deployment trajectory for India."
+ },
+ {
+  "id": "frazer-nash-sbsp-2020",
+  "slug": "frazer-nash-sbsp-2020",
+  "label": "Frazer-Nash Consultancy SBSP Feasibility Study (UK BEIS, 2020)",
+  "source_class": "government-policy",
+  "authority_role": "government-commissioned feasibility study",
+  "claim_scope": "UK government-commissioned independent feasibility study covering system options, costs, technical readiness, manufacturing scale requirements, and policy recommendations for a UK SBSP programme. Primary source for UK strategic positioning and cost modelling.",
+  "verification_posture": "Independently authored and government-commissioned. Represents structured engineering analysis, not a policy commitment or approved programme.",
+  "related_page_types": [
+   "program_profile",
+   "country_profile",
+   "strategic_reference"
+  ],
+  "boundary_notes": "Cost estimates are modelling outputs with stated assumptions, not procurement figures. Commissioning does not represent a UK government SBSP deployment decision."
+ },
+ {
+  "id": "us-dod-sbsp-study-2023",
+  "slug": "us-dod-sbsp-study-2023",
+  "label": "US Department of Defense SBSP Energy Logistics Study",
+  "source_class": "government-policy",
+  "authority_role": "defence energy strategy reference",
+  "claim_scope": "Documents US DoD and AFRL interest in SBSP as a forward-deployed energy logistics solution, covering military energy resilience applications, SSPIDR demonstration programme context, and strategic rationale for defence-driven SBSP investment.",
+  "verification_posture": "Defence agency policy and research documentation. SSPIDR demonstration components are verified. Broader deployment intent represents strategic interest, not confirmed acquisition.",
+  "related_page_types": [
+   "program_profile",
+   "strategic_reference"
+  ],
+  "boundary_notes": "Strategic interest in energy logistics does not confirm near-term SBSP deployment. Demonstration programme (SSPIDR) is technology validation, not system deployment."
+ },
+ {
+  "id": "eu-space-energy-initiative",
+  "slug": "eu-space-energy-initiative",
+  "label": "European Union Space-Based Solar Power Initiative Documentation",
+  "source_class": "government-policy",
+  "authority_role": "multi-nation policy coordination reference",
+  "claim_scope": "Documents EU-level interest and coordination on SBSP across member states, including the SPS ESCAPE concept, EU space industrial strategy, and policy alignment with energy security and net-zero objectives.",
+  "verification_posture": "EU institutional documentation. Represents policy coordination and research alignment, not a confirmed EU SBSP development programme.",
+  "related_page_types": [
+   "program_profile",
+   "strategic_reference",
+   "country_profile"
+  ],
+  "boundary_notes": "EU coordination does not constitute an approved programme. Policy alignment with energy goals is intent, not funded project."
+ },
+ {
+  "id": "caltech-sspp-research-papers",
+  "slug": "caltech-sspp-research-papers",
+  "label": "Caltech Space Solar Power Project Research Publications (Hajimiri et al.)",
+  "source_class": "academic-research",
+  "authority_role": "peer-reviewed demonstration research",
+  "claim_scope": "Peer-reviewed publications documenting Caltech SSPP system design, MAPLE experiment design and in-space results (2023), integrated photovoltaic-transmitter tile development, and ultralight flexible structural concepts.",
+  "verification_posture": "Peer-reviewed academic publications with in-space experimental confirmation of key WPT and PV tile functions via MAPLE experiment (2023). Results are verified within stated experiment scope.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "MAPLE demonstrated targeted wireless power transfer in space at small scale. This confirms component-level TRL progression, not full system feasibility or commercial viability at utility scale."
+ },
+ {
+  "id": "mit-sbsp-research",
+  "slug": "mit-sbsp-research",
+  "label": "MIT Space-Based Solar Power Research",
+  "source_class": "academic-research",
+  "authority_role": "academic systems analysis reference",
+  "claim_scope": "MIT research covering SBSP system-level analysis, techno-economic modelling, rectenna array design, and launch cost sensitivity studies. Contributes to published academic consensus on SBSP feasibility conditions.",
+  "verification_posture": "Academic research from peer-reviewed institutions. Represents analytical assessments, not experimental confirmation of full-system performance.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "Systems analysis and modelling — conclusions are conditional on technology and cost assumptions. Does not confirm commercial deployment viability."
+ },
+ {
+  "id": "cambridge-sbsp-engineering",
+  "slug": "cambridge-sbsp-engineering",
+  "label": "University of Cambridge SBSP Engineering Research",
+  "source_class": "academic-research",
+  "authority_role": "structural and systems engineering reference",
+  "claim_scope": "Cambridge research addressing large-structure dynamics, orbital assembly, attitude control, and thermal management for SBSP systems. Published in peer-reviewed engineering journals.",
+  "verification_posture": "Peer-reviewed academic engineering research. Analytical results are verified within stated modelling assumptions.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "Engineering analyses are conditional on design assumptions. Does not validate full system performance in operational conditions."
+ },
+ {
+  "id": "gatech-sbsp-research",
+  "slug": "gatech-sbsp-research",
+  "label": "Georgia Tech Space-Based Solar Power Research",
+  "source_class": "academic-research",
+  "authority_role": "power systems and architecture research reference",
+  "claim_scope": "Georgia Tech research on SBSP power system architecture, microwave power beaming efficiency, rectenna design, and system-level cost optimisation.",
+  "verification_posture": "Peer-reviewed academic research. Results are analytical and experimental within laboratory scope.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "Laboratory-scale results. Does not confirm system-level performance or commercial deployment feasibility."
+ },
+ {
+  "id": "kyushu-university-sbsp",
+  "slug": "kyushu-university-sbsp",
+  "label": "Kyushu University Space Solar Power Research",
+  "source_class": "academic-research",
+  "authority_role": "academic WPT and photovoltaics research reference",
+  "claim_scope": "Kyushu University research contributions to SBSP subsystem development including high-efficiency photovoltaics for space, WPT efficiency improvements, and collaborative work with JAXA.",
+  "verification_posture": "Peer-reviewed academic research, often in collaboration with JAXA. Results verified within stated experimental parameters.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "Subsystem research. Does not confirm full-system SBSP deployment feasibility."
+ },
+ {
+  "id": "tsinghua-sbsp-research",
+  "slug": "tsinghua-sbsp-research",
+  "label": "Tsinghua University Space-Based Solar Power Research",
+  "source_class": "academic-research",
+  "authority_role": "Chinese academic SBSP systems reference",
+  "claim_scope": "Tsinghua University research on SBSP system design, large-structure orbital deployment, and WPT, aligned with China's national SBSP programme strategy.",
+  "verification_posture": "Peer-reviewed academic publications. Contributes to national research base for China's SBSP programme.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "Academic research supporting national programme goals. Does not confirm deployment commitments or operational system timelines."
+ },
+ {
+  "id": "ieee-wpt-standards",
+  "slug": "ieee-wpt-standards",
+  "label": "IEEE Wireless Power Transfer Standards and Technical References",
+  "source_class": "technical-standard",
+  "authority_role": "engineering standards body reference",
+  "claim_scope": "IEEE technical standards, working group reports, and published reviews covering WPT efficiency benchmarks, frequency allocations, safety exposure limits, and system performance characterisation methods applicable to SBSP microwave transmission.",
+  "verification_posture": "Standards body publications with established engineering consensus. Safety limits and efficiency benchmarks are authoritative within stated scope and conditions.",
+  "related_page_types": [
+   "technical_reference",
+   "constraint_page"
+  ],
+  "boundary_notes": "Standards apply to defined conditions. Space-to-ground WPT at SBSP scale introduces scenarios not fully covered by existing standards — regulatory development is ongoing."
+ },
+ {
+  "id": "itu-radio-spectrum-regulations",
+  "slug": "itu-radio-spectrum-regulations",
+  "label": "ITU Radio Spectrum Regulations and WRC Documentation",
+  "source_class": "technical-standard",
+  "authority_role": "international regulatory authority",
+  "claim_scope": "ITU Radio Regulations, World Radiocommunication Conference (WRC) documentation, and ITU-R study group outputs relevant to frequency allocation for SBSP microwave power transmission.",
+  "verification_posture": "International treaty-based regulatory authority. ITU regulations are binding for member states. WRC deliberations are ongoing for SBSP-specific spectrum allocation.",
+  "related_page_types": [
+   "technical_reference",
+   "constraint_page",
+   "program_profile"
+  ],
+  "boundary_notes": "Dedicated SBSP spectrum allocation has not been formally agreed at ITU level as of 2024–2025. Current regulatory framework represents a constraint requiring resolution before operational SBSP deployment."
+ },
+ {
+  "id": "airbus-sbsp-concepts",
+  "slug": "airbus-sbsp-concepts",
+  "label": "Airbus Space-Based Solar Power Concept Studies",
+  "source_class": "industry-consortium",
+  "authority_role": "industry concept and capability reference",
+  "claim_scope": "Airbus internal and published concept studies on SBSP system architecture, manufacturing approaches, and potential industrial roles for a European SBSP programme, including collaboration with ESA SOLARIS.",
+  "verification_posture": "Industry publication. Represents company capability assessment and strategic positioning, not confirmed product development or funded programme.",
+  "related_page_types": [
+   "program_profile"
+  ],
+  "boundary_notes": "Industry concept work. Does not represent a funded development contract or confirmed deployment commitment. Cost and schedule claims are company planning assumptions."
+ },
+ {
+  "id": "thales-alenia-sbsp-research",
+  "slug": "thales-alenia-sbsp-research",
+  "label": "Thales Alenia Space SBSP Research and Concept Work",
+  "source_class": "industry-consortium",
+  "authority_role": "space systems industry reference",
+  "claim_scope": "Thales Alenia Space contributions to SBSP system architecture, reflector/concentrator concepts, and participation in ESA and European industry SBSP activities.",
+  "verification_posture": "Industry and ESA-collaboration publication. Represents engineering concept work and industry engagement.",
+  "related_page_types": [
+   "program_profile"
+  ],
+  "boundary_notes": "Concept and study phase contributions. Not a funded product or programme commitment."
+ },
+ {
+  "id": "northrop-grumman-sspidr",
+  "slug": "northrop-grumman-sspidr",
+  "label": "Northrop Grumman SSPIDR Programme Documentation",
+  "source_class": "industry-consortium",
+  "authority_role": "defence industry demonstration reference",
+  "claim_scope": "Documents the Space Solar Power Incremental Demonstrations and Research (SSPIDR) programme, including the ARACHNE flight experiment design, phased array transmitter development, and in-space WPT demonstration objectives.",
+  "verification_posture": "Defence contractor programme documentation, supported by AFRL funding. SSPIDR is a funded demonstration programme — not a deployment programme.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "Demonstration programme context. SSPIDR validates component and subsystem technologies, not full SBSP system deployment."
+ },
+ {
+  "id": "mitsubishi-electric-wpt-research",
+  "slug": "mitsubishi-electric-wpt-research",
+  "label": "Mitsubishi Electric Wireless Power Transmission Research",
+  "source_class": "industry-consortium",
+  "authority_role": "industry WPT component research reference",
+  "claim_scope": "Mitsubishi Electric published research and demonstrations on high-efficiency microwave WPT, phased array transmitters, and ground rectenna systems, in support of JAXA SSPS programme.",
+  "verification_posture": "Industry research with published results. Ground-based demonstrations are verified. Space-deployment applications remain at development stage.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "Component and subsystem demonstrations. Does not represent operational space-to-ground WPT at deployment scale."
+ },
+ {
+  "id": "ihi-sbsp-research",
+  "slug": "ihi-sbsp-research",
+  "label": "IHI Corporation Space-Based Solar Power Research",
+  "source_class": "industry-consortium",
+  "authority_role": "Japanese industrial SBSP reference",
+  "claim_scope": "IHI Corporation research on SBSP structural systems, large-space-structure assembly, and solar array deployment, contributing to Japan's national SBSP industrial development base.",
+  "verification_posture": "Industry research aligned with JAXA programme activities.",
+  "related_page_types": [
+   "program_profile"
+  ],
+  "boundary_notes": "Industrial research and development phase. Does not represent a funded deployment contract."
+ },
+ {
+  "id": "peter-glaser-1968",
+  "slug": "peter-glaser-1968",
+  "label": "Peter Glaser 1968 Science Paper — Space Solar Power Original Concept",
+  "source_class": "historical-primary",
+  "authority_role": "foundational concept origin reference",
+  "claim_scope": "The original published concept for space-based solar power by Peter Glaser (Science, 1968), proposing a satellite solar power station with microwave transmission to a ground receiving antenna. Establishes the conceptual foundation for all subsequent SBSP studies.",
+  "verification_posture": "Peer-reviewed publication in Science journal. Historically authoritative as the origin document of SBSP as a structured concept.",
+  "related_page_types": [
+   "program_profile",
+   "foundational_reference"
+  ],
+  "boundary_notes": "1968 concept paper. Technology assumptions, cost estimates, and system specifications are entirely historical. Must be cited as the origin concept, not as current engineering guidance."
+ },
+ {
+  "id": "nasa-doe-1980-cdef",
+  "slug": "nasa-doe-1980-cdef",
+  "label": "NASA / DoE 1980 Concept Development and Evaluation Programme",
+  "source_class": "historical-primary",
+  "authority_role": "historical programme baseline reference",
+  "claim_scope": "The NASA/Department of Energy joint Concept Development and Evaluation Program (CDEP) that produced detailed engineering studies of SBSP from 1976–1980, including the Reference System and numerous alternative concept assessments.",
+  "verification_posture": "Government-funded programme documentation. Comprehensive engineering analysis for its era, widely cited in subsequent SBSP literature.",
+  "related_page_types": [
+   "foundational_reference",
+   "technical_reference"
+  ],
+  "boundary_notes": "Late 1970s programme. Technology assumptions pre-date modern launch vehicles, phased arrays, thin-film photovoltaics, and robotic assembly systems. Use as historical baseline only."
+ },
+ {
+  "id": "nasa-fresh-look-1995",
+  "slug": "nasa-fresh-look-1995",
+  "label": "NASA Fresh Look Study 1995–1997 (Mankins)",
+  "source_class": "historical-primary",
+  "authority_role": "mid-period reassessment reference",
+  "claim_scope": "NASA's internal re-evaluation of SBSP feasibility in 1995–1997, led by John Mankins, assessing whether advances since the 1979 study changed the feasibility picture. Introduced the SPS Alpha concept and proposed an updated development pathway.",
+  "verification_posture": "NASA internal study with published results. Represents institutional reassessment at a specific technology moment (1995), not a funded development programme.",
+  "related_page_types": [
+   "foundational_reference"
+  ],
+  "boundary_notes": "1995 reassessment. Technology assumptions have continued to evolve significantly since 1997. Must be framed as a historical reassessment, not current engineering guidance."
+ },
+ {
+  "id": "sbspcom-methodology",
+  "slug": "sbspcom-methodology",
+  "label": "Space-Based-Solar-Power.com Editorial Methodology",
+  "source_class": "methodology-internal",
+  "authority_role": "site editorial governance",
+  "claim_scope": "Defines the source tier system, claim classification rules, evidence thresholds, editorial posture, and content governance for Space-Based-Solar-Power.com. Governs how all site content is written, sourced, and bounded.",
+  "verification_posture": "Internal governance document — describes site methodology, not external evidence. Not citable as external authority.",
+  "related_page_types": [
+   "methodology_page",
+   "trust_page"
+  ],
+  "boundary_notes": "Internal governance only. Must not be used to establish external claims. All externally facing claims must be supported by institutional, academic, or standards sources."
+ },
+ {
+  "id": "sbspcom-claim-classification",
+  "slug": "sbspcom-claim-classification",
+  "label": "Space-Based-Solar-Power.com Claim Classification Framework",
+  "source_class": "methodology-internal",
+  "authority_role": "claim governance framework",
+  "claim_scope": "Defines the seven claim categories used across the site: source-verified fact, institutional summary, technical explanation, strategic interpretation, company claim, unresolved scenario, and speculative future pathway. Governs how claims are labeled and bounded on every page.",
+  "verification_posture": "Internal framework document. Describes editorial practice, not external evidence.",
+  "related_page_types": [
+   "methodology_page",
+   "trust_page",
+   "credibility_hub"
+  ],
+  "boundary_notes": "Internal classification framework. Claim categories are editorial governance tools, not scientific classifications. External claims require external sourcing regardless of category assignment."
+ },
+ {
+  "id": "sbspcom-source-tier-policy",
+  "slug": "sbspcom-source-tier-policy",
+  "label": "Space-Based-Solar-Power.com Source Tier Policy",
+  "source_class": "methodology-internal",
+  "authority_role": "source authority governance",
+  "claim_scope": "Defines the three-tier source hierarchy: Tier 1 (institutional and sovereign), Tier 2 (academic and technical), Tier 3 (enterprise and program disclosures). Governs which source types can support which claim types and how conflicting sources are handled.",
+  "verification_posture": "Internal governance policy.",
+  "related_page_types": [
+   "methodology_page",
+   "trust_page"
+  ],
+  "boundary_notes": "Internal source classification policy. Does not substitute for actual source verification. All claims must be traceable to appropriate tier sources."
+ },
+ {
+  "id": "nasa-otps-sbsp-2024",
+  "slug": "nasa-otps-sbsp-2024",
+  "label": "NASA OTPS Space-Based Solar Power Report (2024)",
+  "source_class": "institutional-space-agency",
+  "authority_role": "current institutional feasibility and cost assessment",
+  "claim_scope": "Assesses the lifecycle cost, emissions profile, and technology readiness of representative SBSP architectures against terrestrial alternatives, and identifies the launch-cost and autonomous-assembly thresholds under which SBSP could become competitive. Published by NASA's Office of Technology, Policy and Strategy in January 2024.",
+  "verification_posture": "Official NASA policy-office publication. Represents an institutional analysis with explicit modeling assumptions, not a program commitment or engineering validation.",
+  "related_page_types": [
+   "program_profile",
+   "feasibility_reference",
+   "strategic_analysis"
+  ],
+  "boundary_notes": "Concludes that baseline SBSP architectures modeled were more expensive than terrestrial renewables under 2024 assumptions, while identifying conditions that could change this. Must not be cited as NASA endorsement of near-term SBSP deployment."
+ },
+ {
+  "id": "esa-cost-benefit-studies-2022",
+  "slug": "esa-cost-benefit-studies-2022",
+  "label": "ESA-Commissioned Cost-Benefit Studies (Frazer-Nash & Roland Berger, 2022)",
+  "source_class": "government-policy",
+  "authority_role": "European economic and system feasibility baseline for SOLARIS",
+  "claim_scope": "Two independent cost-benefit analyses commissioned by ESA in 2022 to evaluate whether space-based solar power could contribute to European net-zero targets by 2050, covering system mass, launch cadence, energy pricing, and development pathways. These studies informed the SOLARIS preparatory programme decision at the ESA Ministerial Council 2022.",
+  "verification_posture": "Consultancy studies commissioned and published under ESA authority. Findings are scenario-based economic modeling, not validated engineering results.",
+  "related_page_types": [
+   "program_profile",
+   "feasibility_reference",
+   "strategic_analysis"
+  ],
+  "boundary_notes": "Both studies rely on projected launch costs and assumed mass-production learning rates that have not been demonstrated. Must be framed as decision-support modeling for a preparatory programme, not proof of commercial viability."
+ },
+ {
+  "id": "nrl-pram-2020",
+  "slug": "nrl-pram-2020",
+  "label": "US Naval Research Laboratory PRAM Flight Experiment (2020)",
+  "source_class": "government-policy",
+  "authority_role": "first orbital sandwich-module power-conversion flight test",
+  "claim_scope": "The Photovoltaic Radio-frequency Antenna Module (PRAM) flew aboard the X-37B in 2020 to test conversion of solar energy to radio-frequency power in a sandwich-module configuration under orbital thermal conditions, publishing measured conversion performance for a 12-inch test article.",
+  "verification_posture": "US government laboratory flight experiment with peer-reviewed published results. Validates component-level conversion physics in orbit, at very small scale.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "PRAM did not beam power to Earth and did not demonstrate transmission, beam control, or system-scale integration. Must be cited as a component-physics flight test only."
+ },
+ {
+  "id": "afrl-sspidr-program",
+  "slug": "afrl-sspidr-program",
+  "label": "AFRL SSPIDR Programme (Space Solar Power Incremental Demonstrations)",
+  "source_class": "government-policy",
+  "authority_role": "US defense-oriented incremental flight demonstration programme",
+  "claim_scope": "The Air Force Research Laboratory's SSPIDR project develops incremental flight experiments (including the Arachne mission) for solar-to-RF conversion and power beaming aimed at delivering power to forward-deployed military installations, with Northrop Grumman as prime integrator.",
+  "verification_posture": "Official US Air Force Research Laboratory programme with public documentation. Flight demonstration milestones are incremental and mission-scoped, not operational capability.",
+  "related_page_types": [
+   "program_profile",
+   "strategic_analysis"
+  ],
+  "boundary_notes": "SSPIDR targets demonstration-class experiments; no operational space-to-ground military power delivery system exists. Schedule and scope of flight elements have shifted over the programme's life and must be dated when cited."
+ },
+ {
+  "id": "jaxa-meti-2015-microwave-demo",
+  "slug": "jaxa-meti-2015-microwave-demo",
+  "label": "Japan 2015 Ground Microwave Power Transmission Demonstrations",
+  "source_class": "historical-primary",
+  "authority_role": "kilowatt-class ground beaming precision milestone",
+  "claim_scope": "In 2015, Japanese teams working under the national SSPS effort (JAXA and Mitsubishi Heavy Industries under METI programmes) demonstrated horizontal microwave power transmission of roughly kilowatt-class power across distances on the order of tens to hundreds of metres with directional beam control to a target rectenna.",
+  "verification_posture": "Publicly documented agency and industry demonstrations. Ground-level, short-range tests demonstrating beam pointing and rectification, not space-to-ground transmission.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference",
+   "foundational_reference"
+  ],
+  "boundary_notes": "Distances, power levels, and end-to-end efficiencies were laboratory/field scale and orders of magnitude below what orbital SBSP requires. Must not be extrapolated to space-to-ground feasibility without stating the scale gap."
+ },
+ {
+  "id": "j-spacesystems-ssps-work",
+  "slug": "j-spacesystems-ssps-work",
+  "label": "Japan Space Systems / METI SSPS Development Line",
+  "source_class": "government-policy",
+  "authority_role": "Japanese ministry-funded SSPS technology maturation programme",
+  "claim_scope": "Japan Space Systems, under METI funding, has run a continuing solar power satellite technology line including microwave wireless power transmission development, panel technology, and planned small-scale orbital transmission experiments, maintaining Japan's position as the most continuous national SSPS research effort.",
+  "verification_posture": "Government-funded programme with official publications and roadmaps. Programme continuity is well documented; individual future flight dates are planning statements.",
+  "related_page_types": [
+   "program_profile",
+   "strategic_analysis"
+  ],
+  "boundary_notes": "Roadmap dates for orbital demonstrations are planning targets that have historically moved. Any cited future demonstration date must carry an as-of date and be marked as announced intent."
+ },
+ {
+  "id": "xidian-omega-2022",
+  "slug": "xidian-omega-2022",
+  "label": "Xidian University OMEGA Ground Verification Facility (2022)",
+  "source_class": "academic-research",
+  "authority_role": "Chinese full-chain ground demonstration of SBSP subsystem integration",
+  "claim_scope": "Xidian University reported in 2022 a 75-metre ground verification tower testing an integrated chain for space solar power: concentration, photovoltaic conversion, microwave conversion, and beamed transmission to a ground rectenna, associated with the OMEGA architecture concept led by Duan Baoyan's team.",
+  "verification_posture": "University-announced facility with associated peer-reviewed publications on the OMEGA architecture. Reported results are ground-based subsystem integration tests.",
+  "related_page_types": [
+   "program_profile",
+   "technical_reference"
+  ],
+  "boundary_notes": "A ground tower validates subsystem chaining at short range; it does not demonstrate orbital operation, long-range beam control, or space-qualified hardware. Power levels and efficiencies must be quoted from the underlying publications, not press summaries."
+ },
+ {
+  "id": "cast-china-sbsp-roadmap",
+  "slug": "cast-china-sbsp-roadmap",
+  "label": "China Academy of Space Technology SBSP Roadmap Statements",
+  "source_class": "government-policy",
+  "authority_role": "Chinese institutional roadmap and test-base development signal",
+  "claim_scope": "CAST-affiliated researchers have publicly outlined a staged Chinese roadmap toward orbital solar power experiments, and a dedicated test base at Bishan (Chongqing) has been reported for wireless power transmission research, indicating sustained state-level interest in SBSP technology development.",
+  "verification_posture": "Based on official statements by named Chinese institutions and researchers reported through institutional and technical media. Programme internals, budgets, and current milestone status have limited public documentation.",
+  "related_page_types": [
+   "program_profile",
+   "strategic_analysis"
+  ],
+  "boundary_notes": "Roadmap milestones sourced from statements, not verifiable programme documents; dates announced at different times conflict. All claims must be attributed as reported statements with explicit as-of dating and must not be presented as confirmed programme status."
+ },
+ {
+  "id": "iaa-2011-assessment",
+  "slug": "iaa-2011-assessment",
+  "label": "IAA First International Assessment of Space Solar Power (2011)",
+  "source_class": "academic-research",
+  "authority_role": "first multi-national expert assessment of SSP viability",
+  "claim_scope": "The International Academy of Astronautics' 2011 study, led by John Mankins with contributors from multiple countries, assessed whether space solar power is technically feasible and identified economic, launch, and technology-maturation conditions for viability, concluding SSP is technically feasible but economically dependent on launch cost reduction and in-space assembly progress.",
+  "verification_posture": "Formal academy assessment by named international experts. A consensus expert review, not an engineering validation or government commitment.",
+  "related_page_types": [
+   "foundational_reference",
+   "feasibility_reference",
+   "strategic_analysis"
+  ],
+  "boundary_notes": "Published in 2011; launch economics and satellite mass-production context have changed materially since. Must be cited as a dated expert assessment whose quantitative assumptions require re-baselining."
+ },
+ {
+  "id": "nasa-sert-2000",
+  "slug": "nasa-sert-2000",
+  "label": "NASA SERT Programme (1999-2001)",
+  "source_class": "historical-primary",
+  "authority_role": "post-Fresh-Look NASA concept maturation cycle",
+  "claim_scope": "NASA's Space Solar Power Exploratory Research and Technology (SERT) programme re-examined solar power satellite concepts around 1999-2001, producing revised architectures (including integrated symmetrical concentrator concepts), technology roadmaps, and investment recommendations following the 1995-1997 Fresh Look study.",
+  "verification_posture": "Official NASA programme documentation and associated technical papers. Historical concept-study output, not flight-validated engineering.",
+  "related_page_types": [
+   "foundational_reference",
+   "program_profile"
+  ],
+  "boundary_notes": "SERT ended without follow-on flight programme funding. Its architectures and cost figures reflect circa-2000 assumptions and are historical reference material only."
+ },
+ {
+  "id": "nasa-niac-sps-alpha",
+  "slug": "nasa-niac-sps-alpha",
+  "label": "NASA NIAC SPS-ALPHA Concept Studies",
+  "source_class": "academic-research",
+  "authority_role": "modular hyper-modularity architecture reference",
+  "claim_scope": "The SPS-ALPHA (Solar Power Satellite by means of Arbitrarily Large Phased Array) concept, developed by John Mankins under NASA Innovative Advanced Concepts funding in the early 2010s, defined a hyper-modular assembly approach intended to replace monolithic satellite construction with mass-produced small elements.",
+  "verification_posture": "NIAC-funded concept study with published reports. Architectural proposal with modeled economics; no flight hardware was built.",
+  "related_page_types": [
+   "technical_reference",
+   "foundational_reference"
+  ],
+  "boundary_notes": "A funded concept study is evidence of architectural thinking, not feasibility. Cost and mass figures are model outputs from the study's own assumptions."
+ },
+ {
+  "id": "kyoto-university-wpt-research",
+  "slug": "kyoto-university-wpt-research",
+  "label": "Kyoto University Microwave WPT Research Line",
+  "source_class": "academic-research",
+  "authority_role": "long-running academic microwave power transmission programme",
+  "claim_scope": "Kyoto University's research groups (RISH, associated with researchers including Naoki Shinohara) have maintained one of the longest continuous academic programmes in microwave wireless power transmission, publishing on rectenna design, beam control, and SPS system studies since the METS/ISY-METS rocket experiments era.",
+  "verification_posture": "Peer-reviewed academic literature and documented flight/rocket experiments. Component and subsystem scale research.",
+  "related_page_types": [
+   "technical_reference",
+   "glossary_support"
+  ],
+  "boundary_notes": "Academic WPT results are laboratory or sounding-rocket scale. System-level SBSP conclusions drawn from this literature must state the extrapolation involved."
+ },
+ {
+  "id": "space-solar-cassiopeia",
+  "slug": "space-solar-cassiopeia",
+  "label": "Space Solar Ltd / CASSIOPeiA Concept (UK)",
+  "source_class": "industry-consortium",
+  "authority_role": "UK commercial SBSP developer claims",
+  "claim_scope": "Space Solar Ltd, a UK company emerging from the Space Energy Initiative context, develops the CASSIOPeiA solar power satellite concept (originated by Ian Cash), featuring a helical phased-array architecture claimed to deliver constant power without rotating joints, and has reported staged wireless power transmission demonstrations and development funding.",
+  "verification_posture": "Company disclosures and concept publications. All capability, cost, and schedule statements are company claims under this asset's source policy.",
+  "related_page_types": [
+   "program_profile",
+   "strategic_analysis"
+  ],
+  "boundary_notes": "Company milestones, funding figures, and delivery dates must be attributed as company claims, dated, and never cited as neutral evidence of technical or commercial readiness."
+ },
+ {
+  "id": "virtus-solis-concept",
+  "slug": "virtus-solis-concept",
+  "label": "Virtus Solis Technologies Concept and Demonstration Plans",
+  "source_class": "industry-consortium",
+  "authority_role": "US commercial SBSP developer claims",
+  "claim_scope": "Virtus Solis Technologies, a US startup founded by former aerospace engineers, proposes SBSP constellations in high-elliptical/Molniya-class orbits using robotically assembled modular arrays, and has announced plans for an in-space power-beaming demonstration in partnership with launch and orbital-transfer providers.",
+  "verification_posture": "Company announcements and conference presentations. No orbital power-beaming demonstration by the company had published verified results as of early 2026.",
+  "related_page_types": [
+   "program_profile",
+   "strategic_analysis"
+  ],
+  "boundary_notes": "All architecture performance, cost projections, and demonstration dates are company claims. Announced demonstrations must be tracked to completion before any capability language is used."
+ },
+ {
+  "id": "aetherflux-leo-concept",
+  "slug": "aetherflux-leo-concept",
+  "label": "Aetherflux LEO Power-Beaming Concept",
+  "source_class": "industry-consortium",
+  "authority_role": "venture-funded LEO laser power delivery claims",
+  "claim_scope": "Aetherflux, a US startup founded in 2024 by Baiju Bhatt, proposes low-Earth-orbit satellites using infrared laser power transmission to small ground stations rather than GEO microwave architectures, and has announced venture funding and plans for an initial orbital demonstration.",
+  "verification_posture": "Company statements and press coverage. The concept departs from reference microwave architectures; no verified orbital laser power delivery results had been published by the company as of early 2026.",
+  "related_page_types": [
+   "program_profile",
+   "strategic_analysis"
+  ],
+  "boundary_notes": "Laser transmission carries distinct atmospheric, safety, and ground-station constraints not covered by microwave-architecture sources. All Aetherflux capability and schedule statements are company claims requiring dated attribution."
+ }
 ]
