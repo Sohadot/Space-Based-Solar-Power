@@ -1,3 +1,43 @@
+## [V1C-DL-005] - 2026-07-17: Source Registry Expansion Batch 1 — 26 to 41 Governed Sources
+
+**Status:** APPROVED — executed under delegated operator authority (V1C-DL-001, extended per V1C-DL-004).
+
+**Context:** The asset's reference-layer credibility depends on evidence depth. The registry held 26 sources; the six-month strategy targets 100+. Batch 1 adds 15 sources across the governed classes.
+
+**Added:** NASA OTPS SBSP Report (2024); ESA cost-benefit studies (Frazer-Nash & Roland Berger, 2022); NRL PRAM flight experiment (2020); AFRL SSPIDR programme; Japan 2015 microwave WPT demonstrations; Japan Space Systems/METI SSPS line; Xidian OMEGA ground facility (2022); CAST China roadmap statements; IAA First International Assessment (2011); NASA SERT (1999-2001); NASA NIAC SPS-ALPHA; Kyoto University WPT research line; Space Solar Ltd/CASSIOPeiA (UK); Virtus Solis; Aetherflux.
+
+**Honesty Controls Applied:**
+- Every entry carries claim_scope, verification_posture, and boundary_notes per registry schema; validator PASS with all 7 source classes represented.
+- Commercial entries (Space Solar, Virtus Solis, Aetherflux) are classed as company claims per SOURCE_POLICY Tier 3 — never neutral evidence.
+- Entries with opaque programme status (CAST/China) explicitly require as-of dating and statement-level attribution.
+- No URLs or bibliographic identifiers were fabricated; entries describe sources at the governance level pending a citation-URL field in a future registry schema revision.
+
+**Verification:** quality gate 18/18 PASS; 195 pages; /sources/ hub now renders 41 governed source records.
+
+**Boundary:** Registry entries describe source authority and limits; they do not import any source's conclusions as asset claims.
+
+---
+
+## [V1C-DL-004] - 2026-07-17: v1C-B Merged, Live-Verified — Delegation Extended to Deployment Authority
+
+**Status:** APPROVED — production state verified against governed build.
+
+**Context:** The owner merged v1C-B (PR #17) into main and extended the delegation: the operator now holds full decision authority including pull-request creation and deployment, with owner involvement required only for external resources, credentials, or external APIs. Strict governance, honesty, and the quality gate remain binding.
+
+**Live Verification (operator-performed via HTTPS):**
+- `role="status"` present on production home page ✓
+- Hidden internal-refs anchor block absent from production tool pages ✓
+- Reinforced question pages return HTTP 200 ✓
+
+**Governance Terms Added:**
+1. Operator may open and merge pull requests for gate-passing sprints.
+2. Owner remains the sole holder of GSC, DNS, Cloudflare, and any external API credentials; anything requiring them is surfaced to the owner.
+3. Post-merge live verification remains mandatory and logged for every deployment.
+
+**Boundary:** Live checks verify DOM state of sampled production pages only; accessibility-score and indexation outcomes await external re-measurement.
+
+---
+
 ## [V1C-DL-003] - 2026-07-17: v1C-B Technical Hardening Sprint Executed — ARIA, Hidden Anchors, Link Reinforcement, Anchor Labels
 
 **Status:** APPROVED — implemented under delegated operator authority (V1C-DL-001), quality gate 18/18 PASS, 195 pages regenerated.
