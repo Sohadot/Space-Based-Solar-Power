@@ -1,3 +1,59 @@
+## [V1C-DL-003] - 2026-07-17: v1C-B Technical Hardening Sprint Executed — ARIA, Hidden Anchors, Link Reinforcement, Anchor Labels
+
+**Status:** APPROVED — implemented under delegated operator authority (V1C-DL-001), quality gate 18/18 PASS, 195 pages regenerated.
+
+**Context:** The indexation baseline (V1C-DL-002) satisfied Condition A of the V1C observation plan. Owner-provided PageSpeed audits showed Accessibility 94/100 caused by prohibited ARIA attributes, and the agentic-navigation audit flagged a malformed accessibility tree. Site-wide review identified the causes in the generation engine.
+
+**Scope Implemented:**
+1. **ARIA prohibited-attribute fix:** `role="status"` added to the `mission-status` header element and `role="region"` to the `telemetry-panel` element. `aria-label` on role-less generic elements is prohibited by the ARIA specification and was the source of the Lighthouse accessibility failure on all 195 pages.
+2. **Hidden anchor removal (tool pages):** The 6 tool pages appended a `<nav aria-hidden="true">` block of empty, invisible anchors (~22 per page). These created empty-link accessibility-tree defects and constituted a hidden-link SEO risk with no validator dependency. Block removed from the generator.
+3. **Internal link reinforcement (weakest non-indexed pages):** `/questions/what-did-caltech-maple-demonstrate/` now links to `/questions/what-is-caltech-sspp/` and `/programs/caltech-sspp/`; `/questions/sbsp-and-defense-military-energy/` now links to `/programs/dod-sbsp-energy-logistics/`. Both targets appeared in the GSC "Detected — currently not indexed" set with only 1–2 inbound HTML links.
+4. **Anchor label quality:** slug-derived anchor texts now render acronyms correctly via a shared label helper (SBSP, SSPP, DoD, JAXA, ESA, NASA, TRL, WPT, 1980s, etc.), replacing malformed anchors such as "Caltech Sspp".
+
+**Verification:** build regenerated (195 pages, 195 sitemap URLs), quality gate 18/18 PASS, DECISION_LOG append-only integrity preserved.
+
+**Boundary:** This decision records code and data changes only. It does not claim any indexation, ranking, or accessibility-score outcome until re-measured after deployment.
+
+**Blocked Actions (unchanged):** bulk URL indexing requests, validator weakening, manual public/ patching, JavaScript-dependent UI, WebGL.
+
+---
+
+## [V1C-DL-002] - 2026-07-17: Indexation Baseline Established — Condition A Met
+
+**Status:** APPROVED — v1C observation Condition A satisfied; expansion sprints may be authorized.
+
+**Context:** Owner supplied Google Search Console and PageSpeed Insights screenshots on 2026-07-17 (GSC data dated 10/07/2026). Analytics measurement is handled via Cloudflare (privacy-preserving, no cookies).
+
+**GSC Baseline (owner-reported):**
+- Indexed pages: **181 of 195** (93%)
+- Not indexed: 17 — 3 "page with redirect" (canonical URL variants, no action), 9 "discovered — currently not indexed", 5 "crawled — currently not indexed", 0 noindex, 0 404
+- Validation state: started 03/06/2026, in progress, 0 failed
+- Threshold check: Condition A requires ≥100 indexed pages → **met at 181**
+
+**PageSpeed Baseline (mobile, owner-reported):** Performance 100, Accessibility 94, Best Practices 100, SEO 100; FCP 0.8s, LCP 0.8s, TBT 0ms, CLS 0, Speed Index 2.2s. Accessibility deduction traced to prohibited ARIA attributes; agentic-navigation audit 1/2 (accessibility tree not well formed).
+
+**Analysis:** The nine "discovered — not indexed" URLs correlate with low inbound-link depth (4 pages had only hub-level inbound links). `/global-programs/` (41 inbound links) is queue latency, not a structural defect; its topical adjacency to `/programs/` is noted for future observation.
+
+**Boundary:** This decision records what the screenshots evidence: sitemap fetch, page indexation counts, and lab performance scores. It does not claim rankings, impressions, traffic, or citations.
+
+---
+
+## [V1C-DL-001] - 2026-07-17: Owner Delegation of Operational Authority
+
+**Status:** APPROVED — governance change recorded.
+
+**Context:** The owner has granted the AI operator full operational autonomy over the asset: decision-making, sprint authorization, and project management, with the owner intervening only when explicitly requested by the operator.
+
+**Governance Terms:**
+1. The operator acts as asset manager and may authorize, scope, and execute sprints previously gated on owner authorization.
+2. The append-only DECISION_LOG remains the record of authority: every sprint, scope, and governance change continues to be logged before or with implementation.
+3. The operator must surface to the owner: actions requiring owner-held credentials (GSC, DNS, Cloudflare), irreversible external actions, monetization commitments, and anything contradicting the asset thesis.
+4. All existing quality-gate, source-policy, and claim-boundary constraints remain binding and may not be weakened under delegated authority.
+
+**Boundary:** Delegation changes who authorizes work; it does not change what the asset may claim, publish, or bypass.
+
+---
+
 ## [V1B-DL-020] - 2026-05-29: GSC Sitemap Fetch Successful and 195 Pages Discovered
 
 **Status:** APPROVED — Google Search Console successfully fetched the canonical sitemap index and discovered 195 pages, matching the governed build state exactly.
