@@ -1,3 +1,25 @@
+## [V1C-DL-010] - 2026-07-17: v1C-S4 — Interface Narrative Layer (CSS-Only Visual Redesign)
+
+**Status:** APPROVED — executed under delegated operator authority; prompted by owner design critique.
+
+**Context:** Owner assessment: the interface was disciplined but did not serve the conceptual story and was not distinctive. Operator review (rendered screenshots) confirmed three defects: (1) hub pages were near-clones of the home layout — the same telemetry panel, atlas, and constraint matrix rendered on 13 hero pages; (2) the asset's vertical thesis ("energy sovereignty above the atmosphere") had no vertical visual expression; (3) statuses were prose, not a legible system.
+
+**Rejected From the Critique (with reason):** abandoning the constraint posture. The JS-free, WebGL-free, system-font discipline is a strategic moat (100/100 performance, agent readability, institutional register) and remains binding. Innovation is delivered as information design, not decoration.
+
+**Scope Implemented (pure CSS, zero JavaScript):**
+1. **Orbital Energy Chain** — the asset's signature visual on the home page: a vertical six-layer diagram (Solar Input → Orbital Collection → Wireless Power Transmission → Ground Reception → Grid Integration → Terrestrial Demand) with altitude markers and per-layer maturity chips ("classified by its actual maturity — not its ambition"). Replaces the generic telemetry card grid.
+2. **De-cloned layouts:** home-only modules (chain, atlas, glossary expansion, constraint preview, trust block) no longer render on the other 12 hero pages; those pages now lead with their own content.
+3. **Registry stats strip on `/global-programs/`:** program count, country count, and full status distribution computed from the governed registry at build time.
+4. **Status color system:** one semantic chip vocabulary (research / demonstration / concept / study / pressure / development / advocacy / historical) applied across the chain, the stats strip, and the registry table.
+5. **Documented milestone timeline** on `/global-programs/`: nine dated, boundary-worded milestones (1968 Glaser → 2024 NASA OTPS) from a new governed data file `program_milestones.json`, each linked to a governed profile or the source registry.
+6. **Typography:** display scale raised for hero titles; tabular numerals for data.
+
+**Verification:** quality gate 18/18 PASS; before/after screenshots archived; 195 pages / 195 sitemap URLs unchanged.
+
+**Boundary:** Presentation and information-design change only; no claim, source, or data content was altered except the addition of the bounded milestone entries.
+
+---
+
 ## [V1C-DL-009] - 2026-07-17: v1C-S3c — Dataset Visibility Hardening (Above-the-Fold Access Strip)
 
 **Status:** APPROVED — executed under delegated operator authority; prompted by owner skeptical-reader review.

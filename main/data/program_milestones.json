@@ -1,0 +1,11 @@
+[
+ {"year":"1968","title":"Solar power satellite concept published","note":"Peter Glaser publishes the first engineering concept for collecting solar power in orbit and transmitting it to Earth.","link":"/programs/peter-glaser-1968/"},
+ {"year":"1979","title":"NASA/DOE Reference System defined","note":"The joint NASA/Department of Energy study defines the baseline satellite, transmission, and rectenna architecture that later work builds on or revises.","link":"/sources/"},
+ {"year":"1995","title":"NASA Fresh Look study","note":"NASA re-examines solar power satellite concepts and economics after the 1980s program pause; conclusions remain study-level.","link":"/sources/"},
+ {"year":"2001","title":"NASA SERT cycle concludes","note":"The Space Solar Power Exploratory Research and Technology programme ends its concept-maturation cycle without a follow-on flight programme.","link":"/sources/"},
+ {"year":"2015","title":"Kilowatt-class ground WPT demonstrations in Japan","note":"Japanese teams demonstrate directional microwave power transmission at ground level; laboratory scale, far below orbital requirements.","link":"/programs/mitsubishi-electric-wpt/"},
+ {"year":"2020","title":"NRL PRAM flies on X-37B","note":"First orbital test of a sandwich-module converting sunlight to radio-frequency power; component physics only, no power beamed to Earth.","link":"/programs/nrl-wpt/"},
+ {"year":"2022","title":"ESA SOLARIS preparatory programme approved","note":"ESA Ministerial Council approves a preparatory programme to assess feasibility — an assessment decision, not a deployment decision.","link":"/programs/esa-solaris/"},
+ {"year":"2023","title":"Caltech MAPLE demonstrates orbital WPT","note":"SSPD-1's MAPLE experiment transmits microwave energy between points in orbit and directs a detectable amount toward Earth; milligram-scale power, proof of concept.","link":"/programs/caltech-sspp/"},
+ {"year":"2024","title":"NASA OTPS cost assessment published","note":"NASA's policy office finds modeled SBSP architectures more expensive than terrestrial renewables under 2024 assumptions, while identifying conditions that could change this.","link":"/sources/"}
+]

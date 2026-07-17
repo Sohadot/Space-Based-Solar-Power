@@ -497,6 +497,114 @@ def _jsonld_script(obj: dict) -> str:
             + '</script>')
 
 
+ORBITAL_CHAIN = [
+    {"altitude": "SUN", "name": "Solar Input", "desc": "Continuous solar flux above weather and night cycles", "phase": "Physical Baseline"},
+    {"altitude": "GEO / ORBIT", "name": "Orbital Collection", "desc": "Solar power satellites and in-space assembly", "phase": "Research Phase"},
+    {"altitude": "TRANSIT", "name": "Wireless Power Transmission", "desc": "Microwave or laser beaming with precision beam control", "phase": "Demonstration Phase"},
+    {"altitude": "SURFACE", "name": "Ground Reception", "desc": "Rectenna fields converting beamed energy to electricity", "phase": "Concept Phase"},
+    {"altitude": "GRID", "name": "Grid Integration", "desc": "National infrastructure, resilience, and energy sovereignty", "phase": "Strategic Study"},
+    {"altitude": "DEMAND", "name": "Terrestrial Demand", "desc": "AI compute, defense logistics, remote and disaster power", "phase": "Emerging Pressure"},
+]
+
+_STATUS_CLASS_MAP = {
+    "physical baseline": "st-baseline",
+    "research phase": "st-research",
+    "active_research": "st-research",
+    "active_research_and_demonstration": "st-demonstration",
+    "demonstration phase": "st-demonstration",
+    "concept phase": "st-concept",
+    "active_study": "st-study",
+    "strategic study": "st-study",
+    "emerging pressure": "st-pressure",
+    "strategic framing": "st-framing",
+    "active_development": "st-development",
+    "active_advocacy": "st-advocacy",
+    "historically_significant": "st-historical",
+    "historical_reference": "st-historical",
+}
+
+
+def _status_class(value: str) -> str:
+    return _STATUS_CLASS_MAP.get(value.strip().lower(), "st-neutral")
+
+
+def _status_label(value: str) -> str:
+    return value.replace("_", " ").title()
+
+
+def _render_orbital_chain() -> str:
+    """The asset's signature visual: the vertical orbital energy chain,
+    from solar input to terrestrial demand. Pure CSS, no scripting."""
+    parts = ['<section class="orbital-chain" aria-label="Orbital energy chain">']
+    parts.append('  <p class="orbital-chain-title">The Orbital Energy Chain</p>')
+    parts.append('  <p class="orbital-chain-sub">Each layer is classified by its actual maturity — not its ambition.</p>')
+    parts.append('  <ol class="orbital-chain-list">')
+    for layer in ORBITAL_CHAIN:
+        cls = _status_class(layer["phase"])
+        parts.append('    <li class="orbital-chain-layer">')
+        parts.append(f'      <span class="orbital-chain-altitude">{layer["altitude"]}</span>')
+        parts.append('      <span class="orbital-chain-node" aria-hidden="true"></span>')
+        parts.append('      <span class="orbital-chain-body">')
+        parts.append(f'        <span class="orbital-chain-name">{layer["name"]}</span>')
+        parts.append(f'        <span class="orbital-chain-desc">{layer["desc"]}</span>')
+        parts.append('      </span>')
+        parts.append(f'      <span class="status-chip {cls}">{layer["phase"]}</span>')
+        parts.append('    </li>')
+    parts.append('  </ol>')
+    parts.append('</section>')
+    return "\n".join(parts)
+
+
+def _render_program_stats_strip(seed_data: dict) -> str:
+    """Data strip for /global-programs/ computed from the governed registry."""
+    programs = [p for p in seed_data.get("programs", {}).values() if p.get("cluster")]
+    if not programs:
+        return ""
+    countries = {p.get("country_or_region", "") for p in programs if p.get("country_or_region")}
+    from collections import Counter
+    status_counts = Counter(p.get("program_status", "") for p in programs)
+    parts = ['<div class="hub-stats-strip" aria-label="Registry statistics">']
+    parts.append(f'  <span class="hub-stat"><strong>{len(programs)}</strong> programs</span>')
+    parts.append(f'  <span class="hub-stat"><strong>{len(countries)}</strong> countries / regions</span>')
+    for status, n in status_counts.most_common():
+        cls = _status_class(status)
+        parts.append(f'  <span class="status-chip {cls}">{_status_label(status)} &middot; {n}</span>')
+    parts.append('</div>')
+    return "\n".join(parts)
+
+
+def _render_program_timeline() -> str:
+    """Documented milestone timeline for /global-programs/, from governed data."""
+    path = DATA_DIR / "program_milestones.json"
+    if not path.exists():
+        return ""
+    with open(path, encoding="utf-8") as f:
+        milestones = json.load(f)
+    if not milestones:
+        return ""
+    parts = ['<section class="page-section milestone-timeline" id="timeline">']
+    parts.append('  <h2>Documented Milestones</h2>')
+    parts.append('  <p>What has actually happened — each entry bounded to what the event demonstrated, not what it promised.</p>')
+    parts.append('  <ol class="timeline-list">')
+    for m in milestones:
+        parts.append('    <li class="timeline-item">')
+        parts.append(f'      <span class="timeline-year">{_escape_html(m.get("year", ""))}</span>')
+        parts.append('      <span class="timeline-node" aria-hidden="true"></span>')
+        parts.append('      <span class="timeline-body">')
+        link = m.get("link", "")
+        title = _escape_html(m.get("title", ""))
+        if link:
+            parts.append(f'        <a class="timeline-title" href="{link}">{title}</a>')
+        else:
+            parts.append(f'        <span class="timeline-title">{title}</span>')
+        parts.append(f'        <span class="timeline-note">{_escape_html(m.get("note", ""))}</span>')
+        parts.append('      </span>')
+        parts.append('    </li>')
+    parts.append('  </ol>')
+    parts.append('</section>')
+    return "\n".join(parts)
+
+
 def _render_dataset_access_strip() -> str:
     """Compact dataset access bar shown directly under the hero on
     /global-programs/ — the one-click researcher path, above the fold."""
@@ -542,7 +650,7 @@ def _render_program_registry_grid(seed_data: dict) -> str:
             f'<td>{cell}</td>'
             f'<td>{_escape_html(p.get("institution", ""))}</td>'
             f'<td>{_escape_html(p.get("country_or_region", ""))}</td>'
-            f'<td>{_escape_html(p.get("program_status", ""))}</td>'
+            f'<td><span class="status-chip {_status_class(p.get("program_status", ""))}">{_escape_html(_status_label(p.get("program_status", "")))}</span></td>'
             f'<td>{_escape_html(p.get("activity_type", ""))}</td>'
             '</tr>'
         )
@@ -687,11 +795,19 @@ def generate_home_html(page: dict, content: dict, approved_paths: set, extra_htm
     hero_parts.append('</div>')
     hero_html = "\n".join(hero_parts)
 
-    telemetry_html = _render_telemetry_panel()
-    atlas_html = _render_ref_atlas_grid(internal_links, approved_paths)
-    expansion_html = _render_glossary_expansion_module(page, approved_paths)
-    constraint_html = _render_constraint_preview(approved_paths)
-    trust_html = _render_source_trust_block(approved_paths)
+    is_home = page.get("path", "/") == "/"
+    if is_home:
+        telemetry_html = _render_orbital_chain()
+        atlas_html = _render_ref_atlas_grid(internal_links, approved_paths)
+        expansion_html = _render_glossary_expansion_module(page, approved_paths)
+        constraint_html = _render_constraint_preview(approved_paths)
+        trust_html = _render_source_trust_block(approved_paths)
+    else:
+        telemetry_html = ""
+        atlas_html = ""
+        expansion_html = ""
+        constraint_html = ""
+        trust_html = ""
     sections_html = render_content_sections_html(sections, approved_paths)
 
     jsonld_html = ""
@@ -1937,8 +2053,8 @@ def write_page(page: dict, content: dict | None,
         extra_html = ""
         hero_addon_html = ""
         if page.get("id") == "global-programs" and seed_data:
-            extra_html = _render_program_registry_grid(seed_data)
-            hero_addon_html = _render_dataset_access_strip()
+            extra_html = _render_program_timeline() + "\n" + _render_program_registry_grid(seed_data)
+            hero_addon_html = _render_dataset_access_strip() + "\n" + _render_program_stats_strip(seed_data)
         html = generate_home_html(page, content, approved_paths, extra_html, hero_addon_html)
     else:
         html = generate_html(page, content, approved_paths)
