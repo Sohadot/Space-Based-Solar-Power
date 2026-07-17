@@ -2662,6 +2662,8 @@
       "description": "The Caltech MAPLE WPT experiment: what it demonstrated, what it did not prove, and why it is a meaningful but limited milestone in SBSP development.",
       "requiredInternalLinks": [
         "/questions/",
+        "/questions/what-is-caltech-sspp/",
+        "/programs/caltech-sspp/",
         "/sources/",
         "/framework/",
         "/glossary/",
@@ -2902,6 +2904,7 @@
         "/questions/",
         "/sources/",
         "/strategic-importance/",
+        "/programs/dod-sbsp-energy-logistics/",
         "/methodology/"
       ]
     },

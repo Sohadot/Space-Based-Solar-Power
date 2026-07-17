@@ -2,7 +2,7 @@
 
 **Status:** Active — observation window open as of 2026-05-29
 **Trigger:** V1B-DL-020 confirmed GSC sitemap fetch successful, 195 pages discovered
-**Next sprint:** BLOCKED pending observation window conditions below
+**Next sprint:** UNBLOCKED — Condition A met 2026-07-17 (181/195 indexed, V1C-DL-002); v1C-B technical hardening executed under delegated authority (V1C-DL-003)
 
 ---
 

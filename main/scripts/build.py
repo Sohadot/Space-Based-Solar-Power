@@ -260,9 +260,22 @@ def _escape_html(text: str) -> str:
     )
 
 
+_LABEL_ACRONYMS = {
+    "Sbsp": "SBSP", "Sspp": "SSPP", "Ssps": "SSPS", "Sspidr": "SSPIDR",
+    "Dod": "DoD", "Jaxa": "JAXA", "Esa": "ESA", "Nasa": "NASA",
+    "Afrl": "AFRL", "Nrl": "NRL", "Meti": "METI", "Uk": "UK",
+    "Wpt": "WPT", "Trl": "TRL", "Ai": "AI", "1980S": "1980s",
+}
+
+
+def _titleize_slug(slug: str) -> str:
+    words = slug.replace("-", " ").title().split()
+    return " ".join(_LABEL_ACRONYMS.get(w, w) for w in words)
+
+
 def _path_to_label(path: str) -> str:
     slug = path.strip("/").split("/")[-1] if path.strip("/") else ""
-    return slug.replace("-", " ").title() if slug else "Home"
+    return _titleize_slug(slug) if slug else "Home"
 
 
 def _link_chip(path: str, label: str) -> str:
@@ -288,7 +301,7 @@ def _page_shell(page: dict, h1: str, body: str) -> str:
   <header class="site-header">
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="home-link" href="/">Space-Based Solar Power</a>
-      <div class="mission-status" aria-label="Site status">
+      <div class="mission-status" role="status" aria-label="Site status">
         <span class="mission-status-dot" aria-hidden="true"></span>
         <span>Reference Active</span>
       </div>
@@ -364,7 +377,7 @@ def render_reference_cards_html(sections: list, approved_paths: set) -> str:
 
 
 def _render_telemetry_panel() -> str:
-    parts = ['<div class="telemetry-panel" aria-label="Infrastructure system layers">']
+    parts = ['<div class="telemetry-panel" role="region" aria-label="Infrastructure system layers">']
     for layer in TELEMETRY_LAYERS:
         parts.append('  <div class="telemetry-card">')
         parts.append(f'    <p class="telemetry-card-label">{layer["label"]}</p>')
@@ -508,7 +521,7 @@ def generate_home_html(page: dict, content: dict, approved_paths: set) -> str:
   <header class="site-header">
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="home-link" href="/">Space-Based Solar Power</a>
-      <div class="mission-status" aria-label="Site status">
+      <div class="mission-status" role="status" aria-label="Site status">
         <span class="mission-status-dot" aria-hidden="true"></span>
         <span>Reference Active</span>
       </div>
@@ -682,7 +695,7 @@ def generate_program_html(program: dict, page: dict, question_paths: dict | None
     if related_glossary_terms:
         for slug in related_glossary_terms[:4]:
             gpath = f"/glossary/{slug}/"
-            label = slug.replace("-", " ").title()
+            label = _titleize_slug(slug)
             if gpath not in all_links:
                 all_links.append(gpath)
 
@@ -1271,7 +1284,7 @@ def generate_article_page_html(article: dict, page: dict, question_paths: dict |
         parts.append('  <h3>Related Glossary Terms</h3>')
         parts.append('  <div class="article-link-chips">')
         for gslug in related_glossary[:5]:
-            parts.append(f'    <a class="link-chip" href="/glossary/{gslug}/">{_escape_html(gslug.replace("-", " ").title())}</a>')
+            parts.append(f'    <a class="link-chip" href="/glossary/{gslug}/">{_escape_html(_titleize_slug(gslug))}</a>')
             gpath = f"/glossary/{gslug}/"
             if gpath not in all_links:
                 all_links.append(gpath)
@@ -1285,7 +1298,7 @@ def generate_article_page_html(article: dict, page: dict, question_paths: dict |
         parts.append('  <div class="article-link-chips">')
         for qid in related_questions[:4]:
             qpath = (question_paths or {}).get(qid, f"/questions/{qid}/")
-            label = qid.replace("-", " ").replace("what is ", "").replace("how does ", "").title()
+            label = _titleize_slug(qid.removeprefix("what-is-").removeprefix("how-does-"))
             parts.append(f'    <a class="link-chip" href="{qpath}">{_escape_html(label)}</a>')
             if qpath not in all_links:
                 all_links.append(qpath)
@@ -1299,7 +1312,7 @@ def generate_article_page_html(article: dict, page: dict, question_paths: dict |
         parts.append('  <div class="article-link-chips">')
         for tpid in related_tech[:4]:
             tpath = f"/technology/{tpid}/"
-            label = tpid.replace("-", " ").title()
+            label = _titleize_slug(tpid)
             parts.append(f'    <a class="link-chip" href="{tpath}">{_escape_html(label)}</a>')
             if tpath not in all_links:
                 all_links.append(tpath)
@@ -1313,7 +1326,7 @@ def generate_article_page_html(article: dict, page: dict, question_paths: dict |
         parts.append('  <div class="article-link-chips">')
         for pid in related_programs[:4]:
             ppath = (program_paths or {}).get(pid, f"/programs/{pid}/")
-            label = pid.replace("-", " ").title()
+            label = _titleize_slug(pid)
             parts.append(f'    <a class="link-chip" href="{ppath}">{_escape_html(label)}</a>')
             if ppath not in all_links:
                 all_links.append(ppath)
@@ -1330,7 +1343,7 @@ def generate_article_page_html(article: dict, page: dict, question_paths: dict |
     # Standard footer
     parts.append('<div class="hub-source-links">')
     for link in all_links[:6]:
-        label = link.strip("/").replace("-", " ").replace("/", "").title() or "Home"
+        label = _path_to_label(link)
         parts.append(f'  <a class="link-chip" href="{link}">{_escape_html(label)}</a>')
     parts.append('</div>')
 
@@ -1541,7 +1554,7 @@ def generate_tool_page_html(tool: dict, page: dict, question_paths: dict | None 
         parts.append('  <div class="tool-link-chips">')
         for gslug in related_glossary[:5]:
             gpath = f"/glossary/{gslug}/"
-            parts.append(f'    <a class="link-chip" href="{gpath}">{_escape_html(gslug.replace("-", " ").title())}</a>')
+            parts.append(f'    <a class="link-chip" href="{gpath}">{_escape_html(_titleize_slug(gslug))}</a>')
             if gpath not in all_links:
                 all_links.append(gpath)
         parts.append('  </div>')
@@ -1554,7 +1567,7 @@ def generate_tool_page_html(tool: dict, page: dict, question_paths: dict | None 
         parts.append('  <div class="tool-link-chips">')
         for qid in related_questions[:4]:
             qpath = (question_paths or {}).get(qid, f"/questions/{qid}/")
-            label = qid.replace("-", " ").replace("what is ", "").replace("how does ", "").title()
+            label = _titleize_slug(qid.removeprefix("what-is-").removeprefix("how-does-"))
             parts.append(f'    <a class="link-chip" href="{qpath}">{_escape_html(label)}</a>')
             if qpath not in all_links:
                 all_links.append(qpath)
@@ -1568,7 +1581,7 @@ def generate_tool_page_html(tool: dict, page: dict, question_paths: dict | None 
         parts.append('  <div class="tool-link-chips">')
         for tpid in related_tech[:4]:
             tpath = f"/technology/{tpid}/"
-            label = tpid.replace("-", " ").title()
+            label = _titleize_slug(tpid)
             parts.append(f'    <a class="link-chip" href="{tpath}">{_escape_html(label)}</a>')
             if tpath not in all_links:
                 all_links.append(tpath)
@@ -1582,7 +1595,7 @@ def generate_tool_page_html(tool: dict, page: dict, question_paths: dict | None 
         parts.append('  <div class="tool-link-chips">')
         for pid in related_programs[:4]:
             ppath = (program_paths or {}).get(pid, f"/programs/{pid}/")
-            label = pid.replace("-", " ").title()
+            label = _titleize_slug(pid)
             parts.append(f'    <a class="link-chip" href="{ppath}">{_escape_html(label)}</a>')
             if ppath not in all_links:
                 all_links.append(ppath)
@@ -1596,7 +1609,7 @@ def generate_tool_page_html(tool: dict, page: dict, question_paths: dict | None 
         parts.append('  <div class="tool-link-chips">')
         for aid in related_articles[:4]:
             apath = f"/articles/{aid}/"
-            label = aid.replace("-", " ").title()
+            label = _titleize_slug(aid)
             parts.append(f'    <a class="link-chip" href="{apath}">{_escape_html(label)}</a>')
             if apath not in all_links:
                 all_links.append(apath)
@@ -1619,14 +1632,6 @@ def generate_tool_page_html(tool: dict, page: dict, question_paths: dict | None 
     parts.append('</div>')
 
     body = "\n".join(parts)
-
-    # Inject all_links as hidden anchors for internal link graph validation
-    link_anchors = "\n".join(
-        f'<a href="{lnk}" class="internal-link-ref" aria-hidden="true" tabindex="-1"></a>'
-        for lnk in all_links
-    )
-    if link_anchors:
-        body = body + "\n<nav class=\"internal-refs\" aria-hidden=\"true\">\n" + link_anchors + "\n</nav>"
 
     return _page_shell(page, h1, body)
 
