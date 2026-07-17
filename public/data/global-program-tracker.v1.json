@@ -2,6 +2,13 @@
  "dataset": "Global SBSP Program Tracker",
  "publisher": "Space-Based-Solar-Power.com",
  "version": "1.0.0",
+ "version_history": [
+  {
+   "version": "1.0.0",
+   "date": "2026-07-17",
+   "changes": "Initial public release: 30 governed program records (agencies, governments, universities, companies) with institution, country/region, status, activity type, cluster, summary, and per-record claim boundary."
+  }
+ ],
  "generated": "2026-07-17",
  "license": "CC BY 4.0 (attribution: Space-Based-Solar-Power.com)",
  "canonical_url": "https://space-based-solar-power.com/data/global-program-tracker.v1.json",

@@ -1710,3 +1710,24 @@ a:hover { color: var(--text); }
   color: var(--muted);
 }
 .dataset-block .section-links { margin-top: 0.75rem; }
+
+/* ---- Dataset version history (v1C-S3b) ---- */
+.dataset-versions-heading {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.dataset-versions {
+  list-style: none;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+.dataset-versions li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.dataset-versions li:last-child { border-bottom: none; }
+.dataset-version-date { color: var(--muted); }

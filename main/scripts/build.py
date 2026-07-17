@@ -475,6 +475,7 @@ def _render_source_trust_block(approved_paths: set) -> str:
 
 
 DATASET_FILENAME = "global-program-tracker.v1.json"
+DATASET_CSV_FILENAME = "global-program-tracker.v1.csv"
 DATASET_VERSION = "1.0.0"
 
 ORG_JSONLD = {
@@ -540,10 +541,24 @@ def _render_program_registry_grid(seed_data: dict) -> str:
     parts.append('  <p>The registry above is published as a versioned open dataset for researchers, '
                  'journalists, and analysts. Records carry the same claim boundaries as the profiles.</p>')
     parts.append('  <div class="section-links">')
-    parts.append(f'    <a href="/data/{DATASET_FILENAME}">Download dataset (JSON, v{DATASET_VERSION}, CC BY 4.0)</a>')
+    parts.append(f'    <a href="/data/{DATASET_FILENAME}">Download JSON (v{DATASET_VERSION}, CC BY 4.0)</a>')
+    parts.append(f'    <a href="/data/{DATASET_CSV_FILENAME}">Download CSV (v{DATASET_VERSION}, CC BY 4.0)</a>')
     parts.append('    <a href="/methodology/">Methodology</a>')
     parts.append('    <a href="/sources/">Sources</a>')
     parts.append('  </div>')
+    versions = _load_dataset_versions()
+    if versions:
+        parts.append('  <h3 class="dataset-versions-heading">Version history</h3>')
+        parts.append('  <ul class="dataset-versions">')
+        for v in versions:
+            parts.append(
+                '    <li>'
+                f'<strong>v{_escape_html(v.get("version", ""))}</strong>'
+                f' <span class="dataset-version-date">({_escape_html(v.get("date", ""))})</span>'
+                f' — {_escape_html(v.get("changes", ""))}'
+                '</li>'
+            )
+        parts.append('  </ul>')
     parts.append('</section>')
     parts.append(_jsonld_script({
         "@type": "Dataset",
@@ -555,13 +570,28 @@ def _render_program_registry_grid(seed_data: dict) -> str:
                         "explicit claim boundaries per record."),
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": ORG_JSONLD,
-        "distribution": [{
-            "@type": "DataDownload",
-            "encodingFormat": "application/json",
-            "contentUrl": f"{DOMAIN}/data/{DATASET_FILENAME}",
-        }],
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": f"{DOMAIN}/data/{DATASET_FILENAME}",
+            },
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"{DOMAIN}/data/{DATASET_CSV_FILENAME}",
+            },
+        ],
     }))
     return "\n".join(parts)
+
+
+def _load_dataset_versions() -> list:
+    path = DATA_DIR / "dataset_versions.json"
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def write_program_dataset(seed_data: dict):
@@ -588,6 +618,7 @@ def write_program_dataset(seed_data: dict):
         "dataset": "Global SBSP Program Tracker",
         "publisher": "Space-Based-Solar-Power.com",
         "version": DATASET_VERSION,
+        "version_history": _load_dataset_versions(),
         "generated": date.today().isoformat(),
         "license": "CC BY 4.0 (attribution: Space-Based-Solar-Power.com)",
         "canonical_url": f"{DOMAIN}/data/{DATASET_FILENAME}",
@@ -602,6 +633,18 @@ def write_program_dataset(seed_data: dict):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(dataset, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"  [DATASET] /data/{DATASET_FILENAME} ({len(records)} records)")
+
+    import csv as _csv
+    import io as _io
+    buf = _io.StringIO()
+    fieldnames = ["id", "title", "institution", "country_or_region", "program_status",
+                  "activity_type", "cluster", "summary", "claim_boundary", "profile_url"]
+    writer = _csv.DictWriter(buf, fieldnames=fieldnames, quoting=_csv.QUOTE_ALL)
+    writer.writeheader()
+    for r in records:
+        writer.writerow({k: (r.get(k) or "") for k in fieldnames})
+    (PUBLIC_DIR / "data" / DATASET_CSV_FILENAME).write_text(buf.getvalue(), encoding="utf-8")
+    print(f"  [DATASET] /data/{DATASET_CSV_FILENAME} ({len(records)} records)")
 
 
 def generate_home_html(page: dict, content: dict, approved_paths: set, extra_html: str = "") -> str:
