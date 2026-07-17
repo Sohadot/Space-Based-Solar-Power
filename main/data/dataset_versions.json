@@ -1,0 +1,7 @@
+[
+ {
+  "version": "1.0.0",
+  "date": "2026-07-17",
+  "changes": "Initial public release: 30 governed program records (agencies, governments, universities, companies) with institution, country/region, status, activity type, cluster, summary, and per-record claim boundary."
+ }
+]

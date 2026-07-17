@@ -1,3 +1,21 @@
+## [V1C-DL-008] - 2026-07-17: v1C-S3b — Dataset Reusability Hardening: CSV Distribution + Visible Version History
+
+**Status:** APPROVED — executed under delegated operator authority (V1C-DL-001/004).
+
+**Context:** Pre-distribution review of the researcher path from `/global-programs/` found raw data and methodology reachable in one click, but no visible version history — leaving the public "versioned dataset" statement under-evidenced — and no CSV distribution for spreadsheet/analysis workflows.
+
+**Scope Implemented:**
+1. **Version history as governed data:** `main/data/dataset_versions.json` (append-forward log; v1.0.0 initial release entry). Embedded as `version_history` in the dataset JSON and rendered as a visible "Version history" list in the dataset block on `/global-programs/`.
+2. **CSV distribution:** `/data/global-program-tracker.v1.csv` (30 records, 10 columns, fully quoted) generated from the same governed records at build time; single source of truth preserved.
+3. **JSON-LD updated:** Dataset `distribution` now declares both JSON and CSV `DataDownload` entries.
+4. **Researcher path verified:** from `/global-programs/` — JSON (1 click), CSV (1 click), methodology (1 click), version history (0 clicks, on-page).
+
+**Verification:** quality gate 18/18 PASS; CSV parses to 30 rows; JSON `version_history` present; page renders version list.
+
+**Boundary:** Version history documents dataset releases only; it does not claim external adoption or reuse.
+
+---
+
 ## [V1C-DL-007] - 2026-07-17: v1C-S3 — Structured Data Layer (schema.org JSON-LD)
 
 **Status:** APPROVED — executed under delegated operator authority (V1C-DL-001/004).
