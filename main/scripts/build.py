@@ -474,7 +474,103 @@ def _render_source_trust_block(approved_paths: set) -> str:
     return "\n".join(parts)
 
 
-def generate_home_html(page: dict, content: dict, approved_paths: set) -> str:
+DATASET_FILENAME = "global-program-tracker.v1.json"
+DATASET_VERSION = "1.0.0"
+
+
+def _render_program_registry_grid(seed_data: dict) -> str:
+    """Structured registry index of all governed program profiles, plus the
+    machine-readable dataset block. Rendered only on /global-programs/."""
+    programs = [p for p in seed_data.get("programs", {}).values() if p.get("cluster")]
+    if not programs:
+        return ""
+    program_paths = seed_data.get("program_paths", {})
+    programs.sort(key=lambda p: (p.get("cluster", ""), p.get("title", "")))
+
+    parts = ['<section class="page-section registry-index" id="registry-index">']
+    parts.append('  <h2>Program Registry Index</h2>')
+    parts.append('  <p>Every governed program profile in this reference layer, classified by cluster, '
+                 'institution, and activity type. Statuses are editorial classifications with explicit '
+                 'claim boundaries — inclusion does not indicate feasibility or commercial readiness.</p>')
+    parts.append('  <div class="registry-table-wrap">')
+    parts.append('    <table class="registry-table">')
+    parts.append('      <thead><tr><th scope="col">Program</th><th scope="col">Institution</th>'
+                 '<th scope="col">Country / Region</th><th scope="col">Status</th>'
+                 '<th scope="col">Activity</th></tr></thead>')
+    parts.append('      <tbody>')
+    for p in programs:
+        path = program_paths.get(p.get("id"), "")
+        title = _escape_html(p.get("title", p.get("id", "")))
+        cell = f'<a href="{path}">{title}</a>' if path else title
+        parts.append(
+            '        <tr>'
+            f'<td>{cell}</td>'
+            f'<td>{_escape_html(p.get("institution", ""))}</td>'
+            f'<td>{_escape_html(p.get("country_or_region", ""))}</td>'
+            f'<td>{_escape_html(p.get("program_status", ""))}</td>'
+            f'<td>{_escape_html(p.get("activity_type", ""))}</td>'
+            '</tr>'
+        )
+    parts.append('      </tbody>')
+    parts.append('    </table>')
+    parts.append('  </div>')
+    parts.append(f'  <p class="registry-count">{len(programs)} governed program profiles.</p>')
+    parts.append('</section>')
+
+    parts.append('<section class="page-section dataset-block">')
+    parts.append('  <h2>Machine-Readable Dataset</h2>')
+    parts.append('  <p>The registry above is published as a versioned open dataset for researchers, '
+                 'journalists, and analysts. Records carry the same claim boundaries as the profiles.</p>')
+    parts.append('  <div class="section-links">')
+    parts.append(f'    <a href="/data/{DATASET_FILENAME}">Download dataset (JSON, v{DATASET_VERSION}, CC BY 4.0)</a>')
+    parts.append('    <a href="/methodology/">Methodology</a>')
+    parts.append('    <a href="/sources/">Sources</a>')
+    parts.append('  </div>')
+    parts.append('</section>')
+    return "\n".join(parts)
+
+
+def write_program_dataset(seed_data: dict):
+    """Emit the public machine-readable program tracker dataset."""
+    programs = [p for p in seed_data.get("programs", {}).values() if p.get("cluster")]
+    program_paths = seed_data.get("program_paths", {})
+    programs.sort(key=lambda p: (p.get("cluster", ""), p.get("title", "")))
+    records = []
+    for p in programs:
+        path = program_paths.get(p.get("id"), "")
+        records.append({
+            "id": p.get("id"),
+            "title": p.get("title"),
+            "institution": p.get("institution"),
+            "country_or_region": p.get("country_or_region"),
+            "program_status": p.get("program_status"),
+            "activity_type": p.get("activity_type"),
+            "cluster": p.get("cluster"),
+            "summary": p.get("summary"),
+            "claim_boundary": p.get("claim_boundary"),
+            "profile_url": f"{DOMAIN}{path}" if path else None,
+        })
+    dataset = {
+        "dataset": "Global SBSP Program Tracker",
+        "publisher": "Space-Based-Solar-Power.com",
+        "version": DATASET_VERSION,
+        "generated": date.today().isoformat(),
+        "license": "CC BY 4.0 (attribution: Space-Based-Solar-Power.com)",
+        "canonical_url": f"{DOMAIN}/data/{DATASET_FILENAME}",
+        "record_count": len(records),
+        "boundary": ("Program records describe documented institutional activity with explicit claim "
+                     "boundaries. Inclusion does not indicate technical feasibility, commercial "
+                     "readiness, or operational deployment. Statuses are governed editorial "
+                     "classifications, not official program declarations."),
+        "programs": records,
+    }
+    out = PUBLIC_DIR / "data" / DATASET_FILENAME
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(dataset, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"  [DATASET] /data/{DATASET_FILENAME} ({len(records)} records)")
+
+
+def generate_home_html(page: dict, content: dict, approved_paths: set, extra_html: str = "") -> str:
     hero = content.get("hero", {})
     sections = content.get("sections", [])
     internal_links = content.get("internalLinks", [])
@@ -536,6 +632,7 @@ def generate_home_html(page: dict, content: dict, approved_paths: set) -> str:
     {constraint_html}
     {trust_html}
     {sections_html}
+    {extra_html}
   </main>
 </body>
 </html>"""
@@ -1705,7 +1802,10 @@ def write_page(page: dict, content: dict | None,
         tool = seed_data["tools"].get(seed_id)
         html = generate_tool_page_html(tool, page, seed_data.get("question_paths"), seed_data.get("program_paths")) if tool else generate_html(page, content, approved_paths)
     elif content and content.get("hero"):
-        html = generate_home_html(page, content, approved_paths)
+        extra_html = ""
+        if page.get("id") == "global-programs" and seed_data:
+            extra_html = _render_program_registry_grid(seed_data)
+        html = generate_home_html(page, content, approved_paths, extra_html)
     else:
         html = generate_html(page, content, approved_paths)
 
@@ -1907,6 +2007,8 @@ def main():
 
     write_robots("sitemap.xml")
     print(f"  [ROBOTS] robots.txt")
+
+    write_program_dataset(seed_data)
 
     (PUBLIC_DIR / ".nojekyll").write_text("", encoding="utf-8")
     print(f"  [NOJEKYLL] .nojekyll")

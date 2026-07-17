@@ -1669,3 +1669,44 @@ a:hover { color: var(--text); }
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---- Program Registry Index (v1C-S2) ---- */
+.registry-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 1rem 0 0.75rem;
+  background: var(--surface);
+}
+.registry-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 640px;
+}
+.registry-table th {
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.registry-table td {
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+.registry-table tbody tr:last-child td { border-bottom: none; }
+.registry-table tbody tr:hover { background: var(--surface-alt); }
+.registry-table a { color: var(--accent); text-decoration: none; }
+.registry-table a:hover { text-decoration: underline; }
+.registry-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.dataset-block .section-links { margin-top: 0.75rem; }
